@@ -1605,6 +1605,19 @@ code, pre, .inline-code, .rn-code-node *, .cm-editor, .cm-editor * {
 #document-sidebar :is(button, [role="button"]).rounded-full:hover { background-color: var(--ag-selected-bg) !important; transform: scale(1.12); }
 #document-sidebar :is(button, [role="button"]).rounded-full svg { color: var(--ag-accent); stroke: currentColor; }
 
+
+
+/* --- Reine Text-Labels (z. B. Exam-Namen) bekommen keinen Pillen-Hintergrund --- */
+.rn-flashcards-page-container [class*="rounded-"]:not(.rounded-full):not(button):not([role="button"]):not(:has(div, svg, button, img, [role="button"])):not([data-test^="Flashcards Home "]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding-inline: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
   *, *::before, *::after {
