@@ -1628,8 +1628,7 @@ code, pre, .inline-code, .rn-code-node *, .cm-editor, .cm-editor * {
 /* Graue Karten (rund) -> Glas */
 body :is(
   [class*="rn-clr-background-"], [class*="dark:rn-clr-background-"], [class*="bg-gray-"], [class*="dark:bg-gray-"]
-)[class*="rounded-"]:is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"], [class*="rounded-3xl"]):not(button):not(input):not(svg):not(.rounded-full):not([style*="background"])
-:not(.rn-editor *):not(.rn-code-node *):not(.rn-queue *):not(#PopupContent *):not([data-cy="omnibar"] *):not(.rn-floating-toolbar *):not(.rn-popup__content *):not(.rn-clr-shadow-menu *):not(.rn-sidebar *):not(.rn-pane__top-bar *) {
+)[class*="rounded-"]:is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"], [class*="rounded-3xl"]):not(button):not(input):not(svg):not(.rounded-full):not([style*="background"]):not(.rn-editor *):not(.rn-code-node *):not(.rn-queue *):not(#PopupContent *):not([data-cy="omnibar"] *):not(.rn-floating-toolbar *):not(.rn-popup__content *):not(.rn-clr-shadow-menu *):not(.rn-sidebar *):not(.rn-pane__top-bar *) {
   background-color: color-mix(in srgb, var(--ag-glass) 55%, transparent) !important;
 }
 /* Rahmen-Linien in Glas-Farbe */
