@@ -809,7 +809,6 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 /* Bewertungs-Buttons */
 [data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) { gap: 10px !important; }
 [data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn {
-  --btn-tint: var(--ag-accent);
   position: relative;
   overflow: hidden;
   background-color: var(--ag-glass-strong) !important;
@@ -825,9 +824,9 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 [data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:hover {
   transform: translateY(-3px) scale(1.02);
   background-position: -30% 0 !important; --ag-sh: var(--ag-shimmer);
-  border-color: color-mix(in srgb, var(--btn-tint) 55%, transparent) !important;
-  background-color: color-mix(in srgb, var(--btn-tint) 14%, var(--ag-glass-strong)) !important;
-  box-shadow: var(--ag-inner), 0 12px 28px -8px color-mix(in srgb, var(--btn-tint) 60%, transparent) !important;
+  border-color: color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 55%, transparent) !important;
+  background-color: color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 14%, var(--ag-glass-strong)) !important;
+  box-shadow: var(--ag-inner), 0 12px 28px -8px color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 60%, transparent) !important;
   transition: transform var(--ag-fast) var(--ag-spring), background-color var(--ag-fast) ease, border-color var(--ag-fast) ease, box-shadow var(--ag-med) var(--ag-ease), background-position 800ms var(--ag-ease), --ag-sh 160ms ease !important;
 }
 [data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:active {
@@ -937,12 +936,12 @@ mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-col
 }
 /* Bewertungs-Buttons transluzenter */
 [data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn {
-  background-color: color-mix(in srgb, var(--btn-tint) 7%, var(--ag-glass)) !important;
+  background-color: color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 7%, var(--ag-glass)) !important;
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
 }
 [data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:hover {
-  background-color: color-mix(in srgb, var(--btn-tint) 20%, var(--ag-glass)) !important;
+  background-color: color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 20%, var(--ag-glass)) !important;
 }
 /* Sekundäre Buttons der unteren Leiste */
 [data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:not(.rn-button--Primary):not(.rn-button--primary) {
@@ -966,7 +965,8 @@ input[type="text"]:focus, input[type="search"]:focus, input[type="url"]:focus, i
   outline: none !important;
   box-shadow: 0 0 0 2px var(--ag-accent-ring), 0 6px 20px -8px var(--ag-accent-ring);
 }
-:focus-visible { outline: 2px solid var(--ag-accent-ring); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--ag-accent-ring); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible { outline: none; }
 
 /* Checkboxen / Todo */
 input[type="checkbox"] { accent-color: var(--ag-accent); transition: transform var(--ag-fast) var(--ag-spring); }
@@ -1028,7 +1028,7 @@ input[type="checkbox"]:active { transform: scale(0.85); }
   font-size: 1.05rem;
 }
 [data-cy="omnibar"] input::placeholder { color: var(--ag-text-dim) !important; opacity: 0.7; }
-[data-cy="omnibar"] :focus-visible { outline: none !important; }
+[data-cy="omnibar"] :is(*:focus, *:focus-visible) { outline: none !important; }
 
 [data-cy="omnibar"] #search-results__list { padding: 8px 10px !important; }
 
@@ -1352,6 +1352,150 @@ button:not(.rounded-full):not([class*="rounded-full"]):not([class*="rounded-["])
 
 /* --- Optionale Partikel-Ebene (nur aktiv mit --ag-particles: 1 im Plugin) --- */
 html[data-ag-particles] body::after { opacity: 1; }
+
+
+
+/* ==========================================================================
+   15  V1.4 — FLASHCARDS-HOME, SETTINGS, PRACTICE-BUTTON, FARBEN
+   ========================================================================== */
+
+/* --- Bewertungs-Buttons: Farbe per Reihenfolge (rot, orange, grün, cyan) --- */
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(1) { --btn-tint: var(--ag-bad); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(2) { --btn-tint: var(--ag-mid); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(3) { --btn-tint: var(--ag-good); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(4) { --btn-tint: var(--ag-great); }
+:is([data-test="accuracy-button-0"], [data-test$="button-0"]) { --btn-tint: var(--ag-bad); }
+[data-test="accuracy-button-0.5"] { --btn-tint: var(--ag-mid); }
+[data-test="accuracy-button-1"]   { --btn-tint: var(--ag-good); }
+[data-test="accuracy-button-1.5"] { --btn-tint: var(--ag-great); }
+/* Farbiger Hover-Glow für jeden Button, der in einem Bewertungs-Container sitzt */
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) :is(button, [role="button"], .rn-queue__answer-btn):hover {
+  border-color: color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 60%, transparent) !important;
+  background-color: color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 20%, var(--ag-glass)) !important;
+  box-shadow: var(--ag-inner), 0 14px 30px -8px color-mix(in srgb, var(--btn-tint, var(--ag-accent)) 65%, transparent) !important;
+}
+
+/* --- Primäre Aktions-Buttons (Practice, Learn, Start) wie Akzent-Buttons --- */
+[data-test="Flashcards Home Goal Practice Button"],
+[data-test="card-table-toolbar-practice-button"],
+[data-test="Next Learn PDF Start Button"],
+[data-test="Learn PDF Start Card"] button {
+  color: var(--ag-on-accent) !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  border-radius: 14px !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%),
+    var(--ag-accent-grad) !important;
+  background-size: 260% 100%, 100% 100% !important;
+  background-position: 130% 0, 0 0 !important;
+  background-repeat: no-repeat !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 22px -6px var(--ag-accent-ring) !important;
+  transition: transform var(--ag-fast) var(--ag-spring), filter var(--ag-fast) ease, box-shadow var(--ag-med) var(--ag-ease), --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+[data-test="Flashcards Home Goal Practice Button"] *,
+[data-test="card-table-toolbar-practice-button"] *,
+[data-test="Next Learn PDF Start Button"] * { color: inherit !important; }
+[data-test="Flashcards Home Goal Practice Button"]:hover,
+[data-test="card-table-toolbar-practice-button"]:hover,
+[data-test="Next Learn PDF Start Button"]:hover,
+[data-test="Learn PDF Start Card"] button:hover {
+  color: var(--ag-on-accent) !important;
+  background-color: transparent !important;
+  background-position: -30% 0, 0 0 !important;
+  --ag-sh: rgba(255,255,255,0.55);
+  transform: translateY(-2px) scale(1.015);
+  filter: saturate(1.15) brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 14px 32px -6px var(--ag-accent-ring) !important;
+  transition: transform var(--ag-fast) var(--ag-spring), filter var(--ag-fast) ease, box-shadow var(--ag-med) var(--ag-ease), background-position 800ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+[data-test="Flashcards Home Goal Practice Button"]:active,
+[data-test="card-table-toolbar-practice-button"]:active { transform: scale(0.97) !important; }
+
+/* --- Flashcards-Seite: durchsichtig, rund, mit Glas-Karten --- */
+#tab-bar-container, #tab-bar-container > * { background: transparent !important; border-color: transparent !important; }
+.rn-flashcards-page-container {
+  background-color: var(--ag-glass) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate));
+  backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate));
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: var(--ag-radius) !important;
+  overflow-x: hidden !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow) !important;
+}
+:is(.content__page, .mosaic-window-body, .rn-pane > div):has(> .rn-flashcards-page-container) {
+  border-radius: var(--ag-radius) !important;
+  background: transparent !important;
+}
+.rn-flashcards-page-container :is(
+  [class*="rn-clr-background-"], [class*="dark:rn-clr-background-"], [class*="bg-gray-"], [class*="dark:bg-gray-"]
+):not(button):not(input):not(svg):not(.rounded-full):not([class*="progress"]):not([style*="background"]) {
+  background-color: color-mix(in srgb, var(--ag-glass) 70%, transparent) !important;
+}
+/* Karten innerhalb: Glas mit Rundung */
+.rn-flashcards-page-container :is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"], [class*="rounded-t"], [data-test^="Flashcards Home "]):not(button):not(.rounded-full) {
+  border-radius: 18px;
+}
+.rn-flashcards-page-container :is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"]):is([class*="border"]):not(button):not(.rounded-full) {
+  border: 1px solid var(--ag-glass-border) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--ag-inner) !important;
+  overflow: hidden;
+}
+.rn-flashcards-page-container :is(.border-gray-10, .border-gray-20, .rn-clr-border-opaque) { border-color: var(--ag-glass-edge) !important; }
+
+/* --- Tabs (Home / Cards / Stats / Exams): sauberer Akzent-Unterstrich statt gebogener Grafik --- */
+[data-test^="flashcards-home-tab-"],
+[data-test$=" Tab"] {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color var(--ag-fast) ease, transform var(--ag-fast) var(--ag-spring) !important;
+}
+[data-test^="flashcards-home-tab-"]:hover,
+[data-test$=" Tab"]:hover { background: transparent !important; color: var(--ag-accent) !important; transform: translateY(-1px); }
+[data-test^="flashcards-home-tab-"]:is([class*="border-b"], [aria-selected="true"], [data-state="active"]),
+[data-test$=" Tab"]:is([class*="border-b"], [aria-selected="true"], [data-state="active"]) {
+  border-color: var(--ag-accent) !important;
+  border-radius: 0 !important;
+  color: var(--ag-text) !important;
+}
+
+/* --- Settings & alle Popup-Fenster (#Popup/#PopupContent): Glas, rund, beschnitten --- */
+#Popup:has(#PopupContent) {
+  background: color-mix(in srgb, var(--ag-base) 35%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+#PopupContent {
+  background-color: var(--ag-glass-popup) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 26px !important;
+  overflow: hidden !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow-pop) !important;
+}
+#PopupContent:has([data-cy="omnibar"]) { background: transparent !important; border: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+#PopupContent > * { border-radius: inherit; }
+#PopupContent :is(
+  .rn-clr-background-primary, .rn-clr-background-secondary, .rn-clr-background-tertiary,
+  [class*="dark:rn-clr-background-"], [class*="bg-white"], [class*="dark:bg-gray-"]
+):not(button):not(input):not(svg):not(.rounded-full):not([style*="background"]) {
+  background-color: transparent !important;
+}
+#PopupContent :is(.border-gray-10, .border-gray-20, .rn-clr-border-opaque, [class*="border-b"], [class*="border-r"], [class*="border-t"]) {
+  border-color: var(--ag-glass-edge) !important;
+}
+#PopupContent :is(button, .rn-button):not(.rn-button--Primary):not(.rn-button--primary) {
+  background-color: color-mix(in srgb, var(--ag-glass-strong) 60%, transparent);
+  border: 1px solid var(--ag-glass-edge);
+}
+#PopupContent input, #PopupContent input:focus-visible { outline: none !important; }
+
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }

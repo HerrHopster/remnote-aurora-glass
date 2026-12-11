@@ -43,14 +43,14 @@ html::after { animation: none !important; }`,
 
 const PARTICLES = `
 html::after {
-  content: ""; position: fixed; left: 0; right: 0; top: -100vh; height: 200vh; z-index: -1; pointer-events: none;
+  content: ""; position: fixed; left: 0; right: 0; top: -100vh; height: 200vh; z-index: 2; pointer-events: none;
   background-image:
-    radial-gradient(3px 3px at 20% 30%, var(--ag-bokeh) 50%, transparent 100%),
-    radial-gradient(2px 2px at 70% 70%, var(--ag-bokeh) 50%, transparent 100%),
-    radial-gradient(5px 5px at 45% 55%, var(--ag-accent-soft) 40%, transparent 100%),
-    radial-gradient(2px 2px at 88% 20%, var(--ag-bokeh) 50%, transparent 100%);
+    radial-gradient(4px 4px at 20% 30%, var(--ag-bokeh) 40%, transparent 100%),
+    radial-gradient(3px 3px at 70% 70%, var(--ag-bokeh) 40%, transparent 100%),
+    radial-gradient(9px 9px at 45% 55%, var(--ag-accent-ring) 0%, transparent 100%),
+    radial-gradient(3px 3px at 88% 20%, var(--ag-bokeh) 40%, transparent 100%);
   background-size: 460px 100vh, 340px 50vh, 620px 100vh, 280px 50vh;
-  opacity: 0.75; will-change: transform;
+  opacity: 0.55; will-change: transform;
   animation: ag-fall 60s linear infinite;
 }
 @keyframes ag-fall { from { transform: translate3d(0,0,0); } to { transform: translate3d(-40px,100vh,0); } }
