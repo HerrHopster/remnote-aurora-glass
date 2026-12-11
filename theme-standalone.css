@@ -103,8 +103,8 @@
   --ag-med:           260ms;
 
   /* Schrift (nur lokale Fonts, keine externen Anfragen) */
-  --ag-font:          "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --ag-mono:          "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ag-font:          inherit;
+  --ag-mono:          ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 .dark {
@@ -170,7 +170,6 @@ body {
   position: relative;
   background: transparent !important;
   color: var(--ag-text);
-  font-family: var(--ag-font);
 }
 
 body::after {
@@ -414,7 +413,6 @@ body,
 }
 .rn-clr-content-secondary,
 .rn-clr-content-tertiary { color: var(--ag-text-dim); }
-.font-inter { font-family: var(--ag-font); }
 .font-mono  { font-family: var(--ag-mono); }
 .dark .text-gray-80 { color: var(--ag-text); }
 
@@ -1360,10 +1358,16 @@ html[data-ag-particles] body::after { opacity: 1; }
    ========================================================================== */
 
 /* --- Bewertungs-Buttons: Farbe per Reihenfolge (rot, orange, grün, cyan) --- */
-:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(1) { --btn-tint: var(--ag-bad); }
-:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(2) { --btn-tint: var(--ag-mid); }
-:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(3) { --btn-tint: var(--ag-good); }
-:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) > :nth-child(4) { --btn-tint: var(--ag-great); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):not(:has(> :nth-child(5))) > :nth-child(1) { --btn-tint: var(--ag-bad); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):not(:has(> :nth-child(5))) > :nth-child(2) { --btn-tint: var(--ag-mid); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):not(:has(> :nth-child(5))) > :nth-child(3) { --btn-tint: var(--ag-good); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):not(:has(> :nth-child(5))) > :nth-child(4) { --btn-tint: var(--ag-great); }
+/* Mit "Disable/Löschen"-Button (5 Stück): erster neutral, danach rot, orange, grün, cyan */
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):has(> :nth-child(5)) > :nth-child(1) { --btn-tint: var(--ag-text-dim); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):has(> :nth-child(5)) > :nth-child(2) { --btn-tint: var(--ag-bad); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):has(> :nth-child(5)) > :nth-child(3) { --btn-tint: var(--ag-mid); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):has(> :nth-child(5)) > :nth-child(4) { --btn-tint: var(--ag-good); }
+:is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns):has(> :nth-child(5)) > :nth-child(5) { --btn-tint: var(--ag-great); }
 :is([data-test="accuracy-button-0"], [data-test$="button-0"]) { --btn-tint: var(--ag-bad); }
 [data-test="accuracy-button-0.5"] { --btn-tint: var(--ag-mid); }
 [data-test="accuracy-button-1"]   { --btn-tint: var(--ag-good); }
@@ -1507,18 +1511,6 @@ html[data-ag-particles] body::after { opacity: 1; }
 /* ==========================================================================
    16  V1.5 — JETBRAINS MONO, SCROLLBARS, PRACTICE-FORM, CHIPS, SETTINGS
    ========================================================================== */
-
-/* --- JetBrains Mono als Hauptschrift (eingebettet im Plugin, sonst lokal installiert) --- */
-html, body, button, input, textarea, select,
-body :not(.katex):not(.katex *):not(svg):not(svg *) {
-  font-family: var(--ag-font) !important;
-}
-body :not(.katex):not(.katex *) { font-variant-ligatures: none; letter-spacing: -0.01em; }
-code, pre, .inline-code, .rn-code-node *, .cm-editor, .cm-editor * {
-  font-family: var(--ag-mono) !important;
-  font-variant-ligatures: contextual;
-  letter-spacing: 0;
-}
 
 /* --- Scrollbars überall im Theme (Settings, Popups, Listen) --- */
 *::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }

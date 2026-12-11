@@ -7,8 +7,8 @@
   "repoUrl": "https://github.com/HerrHopster/remnote-aurora-glass",
   "version": {
     "major": 1,
-    "minor": 6,
-    "patch": 1
+    "minor": 7,
+    "patch": 0
   },
   "theme": [
     "light",

@@ -1,8 +1,10 @@
 import { declareIndexPlugin, ReactRNPlugin } from '@remnote/plugin-sdk';
-import { compose, DEFAULTS, type Accent, type Motion } from '../lib/compose';
+import { compose, DEFAULTS, type Accent, type Motion, type FontChoice } from '../lib/compose';
 
 const CSS_KEY = 'aurora-glass';
-const S = { accent: 'ag-accent', glass: 'ag-glass', motion: 'ag-motion', particles: 'ag-particles' };
+const S = { accent: 'ag-accent', glass: 'ag-glass', motion: 'ag-motion', particles: 'ag-particles', font: 'ag-font' };
+
+let lastCss = '';
 
 async function onActivate(plugin: ReactRNPlugin) {
   await plugin.settings.registerDropdownSetting({
@@ -14,6 +16,14 @@ async function onActivate(plugin: ReactRNPlugin) {
       { key: 'rose', label: 'Rose', value: 'rose' },
       { key: 'teal', label: 'Türkis', value: 'teal' },
       { key: 'amber', label: 'Bernstein', value: 'amber' },
+    ],
+  });
+  await plugin.settings.registerDropdownSetting({
+    id: S.font, title: 'Schriftart', description: 'Originale RemNote-Schrift oder JetBrains Mono (im Plugin eingebettet).',
+    defaultValue: DEFAULTS.font,
+    options: [
+      { key: 'default', label: 'Original (RemNote)', value: 'default' },
+      { key: 'jetbrains', label: 'JetBrains Mono', value: 'jetbrains' },
     ],
   });
   await plugin.settings.registerNumberSetting({
@@ -39,11 +49,15 @@ async function onActivate(plugin: ReactRNPlugin) {
     const p = rp as ReactRNPlugin;
     const glass = Number(await p.settings.getSetting<number>(S.glass));
     const css = compose({
+      font: ((await p.settings.getSetting<string>(S.font)) || DEFAULTS.font) as FontChoice,
       accent: ((await p.settings.getSetting<string>(S.accent)) || DEFAULTS.accent) as Accent,
       glass: Number.isFinite(glass) ? glass : DEFAULTS.glass,
       motion: ((await p.settings.getSetting<string>(S.motion)) || DEFAULTS.motion) as Motion,
       particles: (await p.settings.getSetting<boolean>(S.particles)) ?? DEFAULTS.particles,
     });
+    // Nur neu registrieren, wenn sich das CSS wirklich ändert: ein erneutes Setzen startet alle Animationen von vorn.
+    if (css === lastCss) return;
+    lastCss = css;
     await p.app.registerCSS(CSS_KEY, css);
   });
 }

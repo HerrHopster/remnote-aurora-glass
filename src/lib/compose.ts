@@ -3,9 +3,10 @@ import { FONT_CSS } from './fonts.generated';
 
 export type Accent = 'indigo' | 'violet' | 'rose' | 'teal' | 'amber';
 export type Motion = 'off' | 'calm' | 'lively';
-export interface Options { accent: Accent; glass: number; motion: Motion; particles: boolean; }
+export type FontChoice = 'default' | 'jetbrains';
+export interface Options { accent: Accent; glass: number; motion: Motion; particles: boolean; font: FontChoice; }
 
-export const DEFAULTS: Options = { accent: 'indigo', glass: 100, motion: 'lively', particles: true };
+export const DEFAULTS: Options = { accent: 'indigo', glass: 100, motion: 'lively', particles: true, font: 'default' };
 
 // [light accent, dark accent, secondary light, secondary dark, gradient light, gradient dark]
 const ACCENTS: Record<Accent, { l: string; d: string; l2: string; d2: string; gl: string; gd: string; rl: string; rd: string }> = {
@@ -54,16 +55,33 @@ html::after {
   opacity: 0.55; will-change: transform;
   animation: ag-fall 60s linear infinite;
 }
-@keyframes ag-fall { from { transform: translate3d(0,0,0); } to { transform: translate3d(-40px,100vh,0); } }
+@keyframes ag-fall { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,100vh,0); } }
+`;
+
+const FONT_RULES = `
+:root { --ag-font: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace; --ag-mono: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace; }
+/* --- JetBrains Mono als Hauptschrift (eingebettet im Plugin, sonst lokal installiert) --- */
+html, body, button, input, textarea, select,
+body :not(.katex):not(.katex *):not(svg):not(svg *) {
+  font-family: var(--ag-font) !important;
+}
+body :not(.katex):not(.katex *) { font-variant-ligatures: none; letter-spacing: -0.01em; }
+code, pre, .inline-code, .rn-code-node *, .cm-editor, .cm-editor * {
+  font-family: var(--ag-mono) !important;
+  font-variant-ligatures: contextual;
+  letter-spacing: 0;
+}
+
 `;
 
 export function compose(o: Options): string {
   const k = Math.max(0, Math.min(200, o.glass)) / 100;
   return [
-    FONT_CSS,
+    o.font === 'jetbrains' ? FONT_CSS : '',
     BASE_CSS,
     accentCss(o.accent),
     `:root, .dark { --ag-k: ${k}; }`,
+    o.font === 'jetbrains' ? FONT_RULES : '',
     MOTION[o.motion],
     o.particles && o.motion !== 'off' ? PARTICLES : '',
   ].join('\n');
