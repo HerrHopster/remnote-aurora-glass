@@ -28,7 +28,14 @@ const s = document.createElement('script'); s.type = "module"; s.src = widgetNam
 </script>`, filename: 'index.html', inject: false }),
     new ProvidePlugin({ React: 'react', reactDOM: 'react-dom' }),
     new BannerPlugin({ banner: (f) => (!f.chunk.name.includes(SANDBOX_SUFFIX) ? 'const IMPORT_META=import.meta;' : ''), raw: true }),
-    new CopyPlugin({ patterns: [{ from: 'public', to: '' }] }),
+    new CopyPlugin({ patterns: [{ from: 'public', to: '',
+      // Dev-Build bekommt eigene ID, damit er neben dem hochgeladenen Plugin geladen werden kann.
+      transform: (content, file) => {
+        if (isProd || !file.endsWith('manifest.json')) return content;
+        const m = JSON.parse(content.toString());
+        m.id += '-dev'; m.name += ' (dev)';
+        return Buffer.from(JSON.stringify(m, null, 2));
+      } }] }),
   ],
 };
 if (isProd) config.optimization = { minimize: true, minimizer: [new EsbuildPlugin({ target: 'es2020' })] };
