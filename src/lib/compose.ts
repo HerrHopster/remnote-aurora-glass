@@ -1,4 +1,5 @@
 import { BASE_CSS } from './base-css.generated';
+import { FONT_CSS } from './fonts.generated';
 
 export type Accent = 'indigo' | 'violet' | 'rose' | 'teal' | 'amber';
 export type Motion = 'off' | 'calm' | 'lively';
@@ -59,6 +60,7 @@ html::after {
 export function compose(o: Options): string {
   const k = Math.max(0, Math.min(200, o.glass)) / 100;
   return [
+    FONT_CSS,
     BASE_CSS,
     accentCss(o.accent),
     `:root, .dark { --ag-k: ${k}; }`,

@@ -103,8 +103,8 @@
   --ag-med:           260ms;
 
   /* Schrift (nur lokale Fonts, keine externen Anfragen) */
-  --ag-font:          "Inter Variable", "Inter", "Geist", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --ag-mono:          "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ag-font:          "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ag-mono:          "JetBrains Mono", "Fira Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 .dark {
@@ -1431,7 +1431,12 @@ html[data-ag-particles] body::after { opacity: 1; }
 .rn-flashcards-page-container :is(
   [class*="rn-clr-background-"], [class*="dark:rn-clr-background-"], [class*="bg-gray-"], [class*="dark:bg-gray-"]
 ):not(button):not(input):not(svg):not(.rounded-full):not([class*="progress"]):not([style*="background"]) {
-  background-color: color-mix(in srgb, var(--ag-glass) 70%, transparent) !important;
+  background-color: transparent !important;
+}
+.rn-flashcards-page-container :is(
+  [class*="rn-clr-background-"], [class*="dark:rn-clr-background-"], [class*="bg-gray-"], [class*="dark:bg-gray-"]
+)[class*="rounded-"]:is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"]):not(button):not(.rounded-full):not([style*="background"]) {
+  background-color: color-mix(in srgb, var(--ag-glass) 55%, transparent) !important;
 }
 /* Karten innerhalb: Glas mit Rundung */
 .rn-flashcards-page-container :is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"], [class*="rounded-t"], [data-test^="Flashcards Home "]):not(button):not(.rounded-full) {
@@ -1483,7 +1488,7 @@ html[data-ag-particles] body::after { opacity: 1; }
 #PopupContent > * { border-radius: inherit; }
 #PopupContent :is(
   .rn-clr-background-primary, .rn-clr-background-secondary, .rn-clr-background-tertiary,
-  [class*="dark:rn-clr-background-"], [class*="bg-white"], [class*="dark:bg-gray-"]
+  [class*="dark:rn-clr-background-"], [class*="bg-white"]
 ):not(button):not(input):not(svg):not(.rounded-full):not([style*="background"]) {
   background-color: transparent !important;
 }
@@ -1496,6 +1501,109 @@ html[data-ag-particles] body::after { opacity: 1; }
 }
 #PopupContent input, #PopupContent input:focus-visible { outline: none !important; }
 
+
+
+
+/* ==========================================================================
+   16  V1.5 — JETBRAINS MONO, SCROLLBARS, PRACTICE-FORM, CHIPS, SETTINGS
+   ========================================================================== */
+
+/* --- JetBrains Mono als Hauptschrift (eingebettet im Plugin, sonst lokal installiert) --- */
+html, body, button, input, textarea, select,
+body :not(.katex):not(.katex *):not(svg):not(svg *) {
+  font-family: var(--ag-font) !important;
+}
+body :not(.katex):not(.katex *) { font-variant-ligatures: none; letter-spacing: -0.01em; }
+code, pre, .inline-code, .rn-code-node *, .cm-editor, .cm-editor * {
+  font-family: var(--ag-mono) !important;
+  font-variant-ligatures: contextual;
+  letter-spacing: 0;
+}
+
+/* --- Scrollbars überall im Theme (Settings, Popups, Listen) --- */
+*::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background-color: var(--ag-scroll);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover { background-color: var(--ag-scroll-hover); }
+*::-webkit-scrollbar-corner, *::-webkit-scrollbar-button { display: none; background: transparent; }
+#Popup *, #PopupContent * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+/* Horizontale Leiste in Popups ausblenden (grauer Balken am unteren Rand der Settings) */
+#PopupContent *::-webkit-scrollbar:horizontal { height: 0; display: none; }
+#PopupContent { overflow-x: hidden; }
+
+/* --- Settings: Auswahl, Reiter, Navigation im Theme --- */
+#PopupContent [class*="bg-gray-"]:not([class*="hover"]):not(.rounded-full):not(kbd):not(input) {
+  background-color: var(--ag-selected-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-selected-edge);
+  border-radius: 10px;
+}
+#PopupContent :is(button, [role="tab"]) {
+  border-radius: 12px !important;
+  border: 1px solid var(--ag-glass-edge) !important;
+  background-color: color-mix(in srgb, var(--ag-glass-strong) 55%, transparent) !important;
+}
+#PopupContent :is(button, [role="tab"]):hover {
+  background-color: var(--ag-hover-bg) !important;
+  border-color: var(--ag-hover-edge) !important;
+}
+
+/* --- Practice-Button: perfekte Rundung (Wrapper + Kinder folgen derselben Form) --- */
+[data-test="Flashcards Home Goal Practice Button"],
+[data-test="card-table-toolbar-practice-button"],
+[data-test="Next Learn PDF Start Button"] {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  background-clip: border-box !important;
+  background-origin: border-box !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.32), inset 0 1px 0 rgba(255,255,255,0.42), 0 8px 22px -6px var(--ag-accent-ring) !important;
+}
+[data-test="Flashcards Home Goal Practice Button"] > *,
+[data-test="card-table-toolbar-practice-button"] > *,
+[data-test="Next Learn PDF Start Button"] > * {
+  border-radius: inherit !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* --- Chips/Buttons in der Flashcards-Seite ("19 for today", "...") --- */
+.rn-flashcards-page-container :is(button, [role="button"], .rn-button):not([data-test*="Practice"]):not([data-test*="Start Button"]):not(.rn-button--Primary):not(.rn-button--primary):not([role="tab"]):not([data-test^="flashcards-home-tab-"]) {
+  background-color: var(--ag-accent-soft) !important;
+  border: 1px solid var(--ag-hover-edge) !important;
+  border-radius: 12px !important;
+  color: var(--ag-text) !important;
+  box-shadow: var(--ag-inner) !important;
+}
+.rn-flashcards-page-container :is(button, [role="button"], .rn-button):not([data-test*="Practice"]):not([data-test*="Start Button"]):not(.rn-button--Primary):not(.rn-button--primary):not([role="tab"]):not([data-test^="flashcards-home-tab-"]):hover {
+  background-color: var(--ag-selected-bg) !important;
+  border-color: var(--ag-selected-edge) !important;
+  box-shadow: var(--ag-inner), 0 8px 20px -8px var(--ag-accent-ring) !important;
+}
+/* Lern-Chips ("X for today") auch dann, wenn sie keine Buttons sind */
+.rn-flashcards-page-container :is([class*="rounded-md"], [class*="rounded-lg"]):is([class*="bg-gray"], [class*="rn-clr-background"]):has(> svg):not(button) {
+  background-color: var(--ag-accent-soft) !important;
+  border: 1px solid var(--ag-hover-edge) !important;
+  border-radius: 12px !important;
+}
+
+/* --- Sidebar: Pfeil/Chevron bei Ordnern im Theme --- */
+#document-sidebar :is(button, [role="button"]).rounded-full,
+#document-sidebar .rounded-full:is([class*="bg-gray"], [class*="rn-clr-background"]),
+#document-sidebar [data-test*="xpand"], #document-sidebar [data-test*="ollapse"] {
+  background-color: var(--ag-accent-soft) !important;
+  color: var(--ag-accent) !important;
+  border: 1px solid var(--ag-hover-edge) !important;
+  box-shadow: none !important;
+  transition: transform var(--ag-fast) var(--ag-spring), background-color var(--ag-fast) ease !important;
+}
+#document-sidebar :is(button, [role="button"]).rounded-full:hover { background-color: var(--ag-selected-bg) !important; transform: scale(1.12); }
+#document-sidebar :is(button, [role="button"]).rounded-full svg { color: var(--ag-accent); stroke: currentColor; }
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }

@@ -2,3 +2,4 @@ node_modules
 dist
 *.zip
 src/lib/base-css.generated.ts
+src/lib/fonts.generated.ts
