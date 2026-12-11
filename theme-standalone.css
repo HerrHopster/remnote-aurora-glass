@@ -1,0 +1,1363 @@
+/* ==========================================================================
+   AURORA GLASS — Frosted-Glass-Theme für RemNote (Light + Dark)
+   v1.2.0 · reines CSS · keine Skripte · keine Netzwerkzugriffe
+
+   Aufbau
+   00  Design-Tokens (Light / Dark)
+   01  Animierter Aurora-Hintergrund
+   02  Schwebende Glas-Layout-Karten (Sidebar, Header, Dokument)
+   03  Scrollbars
+   04  Typografie, Links, Auswahl, Code, Cloze, Highlights
+   05  Sidebar-Buttons (Shimmer, Press, Selected)
+   06  Header- & Allgemeine Buttons
+   07  Schwebende Formatierungsleiste
+   08  Menüs, Popups, Tooltips, Omnibar
+   09  Flashcards / Queue / Antwort-Buttons
+   10  Eingabefelder & Fokus
+   11  Animationen (Keyframes) & Reduced Motion
+
+   Notfall: https://www.remnote.com/notes?disableCustomCSS
+   ========================================================================== */
+
+
+/* ==========================================================================
+   00  DESIGN-TOKENS
+   Light = :root · Dark = .dark (RemNote setzt die Klasse "dark")
+   ========================================================================== */
+:root {
+  /* Marke */
+  --ag-accent:        #5b5ef0;
+  --ag-accent-2:      #0ea5c6;
+  --ag-accent-soft:   rgba(91, 94, 240, 0.14);
+  --ag-accent-ring:   rgba(91, 94, 240, 0.45);
+  --ag-accent-grad:   linear-gradient(135deg, #6a6df5 0%, #5b5ef0 45%, #8b5cf6 100%);
+  --ag-on-accent:     #ffffff;
+  --ag-bokeh:         rgba(255, 255, 255, 0.9);
+  --ag-angle-speed:   6s;
+
+  /* Text */
+  --ag-text:          #1b1e33;
+  --ag-text-dim:      #5a5f7d;
+  --ag-link:          #4b4fe0;
+
+  /* Aurora-Hintergrund */
+  --ag-base:          #dfe3f8;
+  --ag-blob-1:        rgba(120, 104, 250, 0.62);
+  --ag-blob-2:        rgba(40, 175, 245, 0.50);
+  --ag-blob-3:        rgba(240, 120, 195, 0.46);
+  --ag-blob-4:        rgba(70, 225, 180, 0.40);
+
+  /* Glas-Flächen */
+  --ag-glass:         rgba(238, 240, 255, calc(0.46 * var(--ag-k, 1)));
+  --ag-glass-strong:  rgba(240, 242, 255, calc(0.74 * var(--ag-k, 1)));
+  --ag-glass-popup:   rgba(236, 239, 255, calc(0.58 * var(--ag-k, 1)));
+  --ag-glass-border:  rgba(255, 255, 255, 0.62);
+  --ag-glass-edge:    rgba(90, 100, 170, 0.16);
+  --ag-rim:           rgba(255, 255, 255, 0.55);
+  --ag-sheen:         linear-gradient(155deg, var(--ag-rim) 0%, var(--ag-accent-soft) 38%, rgba(255,255,255,0) 74%);
+  --ag-inner:         inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(255,255,255,0.12);
+  --ag-shadow:        0 0 0 1px rgba(60,70,150,0.12), 0 12px 32px rgba(50,60,140,0.22), 0 30px 70px -20px rgba(60,70,150,0.32);
+  --ag-shadow-pop:    0 0 0 1px rgba(60,70,150,0.14), 0 20px 56px rgba(50,60,140,0.30);
+
+  /* Interaktion */
+  --ag-hover-bg:      rgba(91, 94, 240, 0.08);
+  --ag-hover-edge:    rgba(91, 94, 240, 0.20);
+  --ag-active-bg:     rgba(91, 94, 240, 0.14);
+  --ag-selected-bg:   rgba(91, 94, 240, 0.15);
+  --ag-selected-edge: rgba(91, 94, 240, 0.34);
+  --ag-shimmer:       rgba(255, 255, 255, 0.75);
+  --ag-field-bg:      rgba(255, 255, 255, 0.55);
+
+  /* Code */
+  --ag-code-bg:       rgba(91, 94, 240, 0.09);
+  --ag-code-edge:     rgba(91, 94, 240, 0.22);
+  --ag-code-text:     #3a3ec2;
+  --ag-codeblock-bg:  rgba(255, 255, 255, 0.55);
+
+  /* Scrollbar */
+  --ag-scroll:        rgba(70, 80, 150, 0.22);
+  --ag-scroll-hover:  rgba(70, 80, 150, 0.40);
+
+  /* Semantik (Queue) */
+  --ag-bad:           #e5484d;
+  --ag-mid:           #e08a00;
+  --ag-good:          #17a673;
+  --ag-great:         #0ea5c6;
+
+  /* Maße */
+  --ag-gap:           14px;
+  --ag-gap-x:         16px;
+  --ag-sidebar-gap:   14px;
+  --ag-header-h:      58px;
+  --ag-radius:        24px;
+  --ag-radius-md:     14px;
+  --ag-radius-sm:     10px;
+  --ag-blur:          26px;
+  --ag-blur-pop:      30px;
+  --ag-saturate:      180%;
+
+  /* Bewegung */
+  --ag-ease:          cubic-bezier(0.22, 1, 0.36, 1);
+  --ag-spring:        cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ag-fast:          140ms;
+  --ag-med:           260ms;
+
+  /* Schrift (nur lokale Fonts, keine externen Anfragen) */
+  --ag-font:          "Inter Variable", "Inter", "Geist", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --ag-mono:          "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.dark {
+  --ag-accent:        #8b93ff;
+  --ag-accent-2:      #4fd1e8;
+  --ag-accent-soft:   rgba(139, 147, 255, 0.16);
+  --ag-accent-ring:   rgba(139, 147, 255, 0.55);
+  --ag-accent-grad:   linear-gradient(135deg, #7c86ff 0%, #6b72f5 50%, #9b6dff 100%);
+  --ag-on-accent:     #0b0d1d;
+  --ag-bokeh:         rgba(200, 215, 255, 0.85);
+
+  --ag-text:          #eceefc;
+  --ag-text-dim:      #a3a8cb;
+  --ag-link:          #86b5ff;
+
+  --ag-base:          #0a0c18;
+  --ag-blob-1:        rgba(98, 84, 235, 0.50);
+  --ag-blob-2:        rgba(14, 140, 190, 0.38);
+  --ag-blob-3:        rgba(190, 70, 160, 0.30);
+  --ag-blob-4:        rgba(30, 170, 140, 0.26);
+
+  --ag-glass:         rgba(20, 23, 44, calc(0.42 * var(--ag-k, 1)));
+  --ag-glass-strong:  rgba(24, 27, 52, calc(0.78 * var(--ag-k, 1)));
+  --ag-glass-popup:   rgba(18, 20, 40, calc(0.58 * var(--ag-k, 1)));
+  --ag-glass-border:  rgba(190, 205, 255, 0.20);
+  --ag-glass-edge:    rgba(0, 0, 0, 0.45);
+  --ag-rim:           rgba(190, 205, 255, 0.14);
+  --ag-sheen:         linear-gradient(155deg, var(--ag-rim) 0%, var(--ag-accent-soft) 38%, rgba(190,205,255,0) 74%);
+  --ag-inner:         inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(255,255,255,0.03);
+  --ag-shadow:        0 0 0 1px rgba(0,0,0,0.35), 0 12px 32px rgba(0,0,0,0.5), 0 30px 70px -20px rgba(0,0,0,0.6);
+  --ag-shadow-pop:    0 0 0 1px rgba(0,0,0,0.4), 0 20px 56px rgba(0,0,0,0.65);
+
+  --ag-hover-bg:      rgba(160, 175, 255, 0.09);
+  --ag-hover-edge:    rgba(190, 205, 255, 0.20);
+  --ag-active-bg:     rgba(160, 175, 255, 0.05);
+  --ag-selected-bg:   rgba(139, 147, 255, 0.17);
+  --ag-selected-edge: rgba(165, 175, 255, 0.36);
+  --ag-shimmer:       rgba(255, 255, 255, 0.22);
+  --ag-field-bg:      rgba(10, 12, 28, 0.45);
+
+  --ag-code-bg:       rgba(139, 147, 255, 0.11);
+  --ag-code-edge:     rgba(165, 175, 255, 0.26);
+  --ag-code-text:     #c9ceff;
+  --ag-codeblock-bg:  rgba(8, 10, 24, 0.55);
+
+  --ag-scroll:        rgba(200, 210, 255, 0.18);
+  --ag-scroll-hover:  rgba(200, 210, 255, 0.34);
+
+  --ag-bad:           #ff7b80;
+  --ag-mid:           #ffb454;
+  --ag-good:          #4fe0a8;
+  --ag-great:         #5fd8f0;
+}
+
+
+/* ==========================================================================
+   01  ANIMIERTER AURORA-HINTERGRUND
+   Nur transform wird animiert -> läuft auf der GPU, kein Repaint.
+   ========================================================================== */
+html { background-color: #0a0c18; }
+
+body {
+  position: relative;
+  background: transparent !important;
+  color: var(--ag-text);
+  font-family: var(--ag-font);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 34% at 60% 40%, var(--ag-blob-2) 0%, transparent 70%),
+    radial-gradient(26% 30% at 30% 62%, var(--ag-blob-3) 0%, transparent 70%),
+    radial-gradient(2px 2px at 12% 18%, var(--ag-bokeh) 50%, transparent 100%),
+    radial-gradient(3px 3px at 28% 72%, var(--ag-bokeh) 50%, transparent 100%),
+    radial-gradient(2px 2px at 46% 34%, var(--ag-bokeh) 50%, transparent 100%),
+    radial-gradient(3px 3px at 63% 82%, var(--ag-bokeh) 50%, transparent 100%),
+    radial-gradient(2px 2px at 78% 24%, var(--ag-bokeh) 50%, transparent 100%),
+    radial-gradient(3px 3px at 90% 58%, var(--ag-bokeh) 50%, transparent 100%);
+  opacity: 0.8;
+  will-change: transform;
+  animation: ag-aurora-b 70s ease-in-out infinite alternate, ag-twinkle 7s ease-in-out infinite;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 18% 22%, var(--ag-blob-1) 0%, transparent 70%),
+    radial-gradient(34% 38% at 82% 18%, var(--ag-blob-2) 0%, transparent 70%),
+    radial-gradient(40% 44% at 74% 84%, var(--ag-blob-3) 0%, transparent 70%),
+    radial-gradient(36% 40% at 22% 86%, var(--ag-blob-4) 0%, transparent 70%),
+    var(--ag-base);
+  will-change: transform;
+  animation: ag-aurora 38s ease-in-out infinite alternate;
+}
+
+body,
+#main,
+#content,
+.rn-content-and-right-sidebar,
+.rn-multiple-window-pane,
+.mosaic-root,
+.mosaic-tile,
+.mosaic-window,
+.mosaic-window-body,
+.content__page {
+  background: transparent !important;
+}
+
+
+/* ==========================================================================
+   02  SCHWEBENDE GLAS-KARTEN
+   ========================================================================== */
+.rn-content-and-right-sidebar,
+.rn-multiple-window-pane,
+.mosaic-root,
+.mosaic-tile,
+.mosaic-window,
+.mosaic-window-body,
+.content__page,
+#content > .flex.flex-col.w-full.h-full {
+  overflow: visible !important;
+}
+
+#content {
+  box-sizing: border-box !important;
+  padding: var(--ag-gap) var(--ag-gap-x) !important;
+  gap: var(--ag-sidebar-gap) !important;
+}
+
+#content > .h-full.flex-shrink-0.hide-in-print { display: none !important; }
+#content > .flex.flex-col.w-full.h-full { min-width: 0 !important; }
+
+.rn-sidebar,
+.mosaic-tile { border-color: transparent !important; }
+
+/* Sidebar-Container */
+.document-sidebar__container {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-sizing: border-box !important;
+}
+.document-sidebar__container.document-sidebar--pinned {
+  position: relative !important;
+  top: auto !important; bottom: auto !important; left: auto !important; right: auto !important;
+  height: 100% !important;
+  flex-shrink: 0 !important;
+}
+.document-sidebar__container:not(.document-sidebar--pinned) {
+  top: var(--ag-gap) !important;
+  bottom: var(--ag-gap) !important;
+  height: calc(100% - (var(--ag-gap) * 2)) !important;
+}
+.document-sidebar__container.left-0:not(.document-sidebar--pinned)  { left: var(--ag-gap-x) !important; right: auto !important; }
+.document-sidebar__container.right-0:not(.document-sidebar--pinned) { right: var(--ag-gap-x) !important; left: auto !important; }
+
+.document-sidebar__container .border-right-solid { border-right: none !important; }
+.document-sidebar__container .border-left-solid  { border-left: none !important; }
+.document-sidebar__container [class*="h-[100vh]"] { height: 100% !important; }
+
+/* Die drei Glas-Karten */
+#document-sidebar,
+.rn-document-sidebar,
+.rn-pane__top-bar,
+.rn-pane__body {
+  background-color: var(--ag-glass) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate)) !important;
+  backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate)) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: var(--ag-radius) !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow) !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  transition: box-shadow var(--ag-med) var(--ag-ease), border-color var(--ag-med) var(--ag-ease);
+  animation: ag-card-in 620ms var(--ag-ease) backwards;
+}
+
+#document-sidebar,
+.rn-document-sidebar {
+  height: 100% !important;
+  padding: 10px !important;
+  overflow: hidden !important;
+}
+.document-sidebar__container.right-0 #document-sidebar { animation-name: ag-card-in-right; }
+.rn-pane__body { animation-delay: 80ms; }
+
+/* Pane: Header + Body untereinander */
+.rn-pane {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--ag-gap) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  overflow: visible !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+.rn-pane > div:has(.rn-pane__top-bar):not(:has(.rn-pane__body)),
+.rn-pane > div > div:has(> .rn-pane__top-bar) {
+  height: var(--ag-header-h) !important;
+  min-height: var(--ag-header-h) !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.rn-pane > div:has(.rn-pane__body):not(:has(.rn-pane__top-bar)) {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+.rn-pane__top-bar {
+  height: var(--ag-header-h) !important;
+  min-height: var(--ag-header-h) !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  padding: 8px 14px !important;
+  align-items: center !important;
+}
+
+.rn-pane__body {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+}
+.rn-pane__body .rn-document,
+.rn-pane__body .rn-document-wrapper,
+.rn-pane__body .rn-editor-container { background: transparent !important; }
+.rn-pane__body .rn-document { padding-top: 22px !important; }
+
+
+/* ==========================================================================
+   03  SCROLLBARS
+   ========================================================================== */
+.rn-pane__body,
+.rn-flashcards-page-container,
+.rn-all-notes__table-body,
+.rn-all-notes .overflow-y-auto,
+.rn-ai-chat-container > .scrollbar-thin,
+.document-sidebar__container .overflow-y-auto,
+[data-cy="omnibar"] .overflow-y-auto,
+[data-cy="omnibar"] #search-results__list,
+.rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer) {
+  scrollbar-width: auto !important;
+  scrollbar-color: auto !important;
+}
+
+:is(.rn-pane__body, .rn-flashcards-page-container, .rn-all-notes__table-body, .rn-all-notes .overflow-y-auto,
+    .rn-ai-chat-container > .scrollbar-thin, .document-sidebar__container .overflow-y-auto,
+    [data-cy="omnibar"] .overflow-y-auto, [data-cy="omnibar"] #search-results__list,
+    .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer))::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background: transparent;
+}
+:is(.rn-pane__body, .rn-flashcards-page-container, .rn-all-notes__table-body, .rn-all-notes .overflow-y-auto,
+    .rn-ai-chat-container > .scrollbar-thin, .document-sidebar__container .overflow-y-auto,
+    [data-cy="omnibar"] .overflow-y-auto, [data-cy="omnibar"] #search-results__list,
+    .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer))::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: var(--ag-radius);
+}
+:is(.rn-pane__body, .rn-flashcards-page-container, .rn-all-notes__table-body, .rn-all-notes .overflow-y-auto,
+    .rn-ai-chat-container > .scrollbar-thin, .document-sidebar__container .overflow-y-auto,
+    [data-cy="omnibar"] .overflow-y-auto, [data-cy="omnibar"] #search-results__list,
+    .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer))::-webkit-scrollbar-thumb {
+  background-color: var(--ag-scroll);
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  transition: background-color var(--ag-fast) ease;
+}
+:is(.rn-pane__body, .rn-flashcards-page-container, .rn-all-notes__table-body, .rn-all-notes .overflow-y-auto,
+    .rn-ai-chat-container > .scrollbar-thin, .document-sidebar__container .overflow-y-auto,
+    [data-cy="omnibar"] .overflow-y-auto, [data-cy="omnibar"] #search-results__list,
+    .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer))::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ag-scroll-hover);
+}
+:is(.rn-pane__body, .rn-flashcards-page-container, .rn-all-notes__table-body, .rn-all-notes .overflow-y-auto,
+    .rn-ai-chat-container > .scrollbar-thin, .document-sidebar__container .overflow-y-auto,
+    [data-cy="omnibar"] .overflow-y-auto, [data-cy="omnibar"] #search-results__list,
+    .rn-code-node :is(.EditorContainer, .ReadOnlyEditorContainer))::-webkit-scrollbar-button,
+:is(.rn-pane__body, .rn-flashcards-page-container)::-webkit-scrollbar-corner { display: none; }
+
+
+/* ==========================================================================
+   04  TYPOGRAFIE, LINKS, AUSWAHL, CODE, CLOZE, HIGHLIGHTS
+   ========================================================================== */
+.rn-clr-content-primary {
+  color: var(--ag-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.rn-clr-content-secondary,
+.rn-clr-content-tertiary { color: var(--ag-text-dim); }
+.font-inter { font-family: var(--ag-font); }
+.font-mono  { font-family: var(--ag-mono); }
+.dark .text-gray-80 { color: var(--ag-text); }
+
+::selection { background: var(--ag-accent-ring); color: inherit; }
+input, textarea, [contenteditable="true"] { caret-color: var(--ag-accent); }
+
+.inline-link-node.bold.bold,
+.underline.cursor-pointer.rn-text-inline-link {
+  color: var(--ag-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--ag-link) 45%, transparent);
+  transition: text-decoration-color var(--ag-fast) ease, color var(--ag-fast) ease;
+}
+.inline-link-node.bold.bold:hover,
+.underline.cursor-pointer.rn-text-inline-link:hover { text-decoration-color: var(--ag-link); }
+
+/* Inline-Code */
+.inline-code.inline-code.inline-code {
+  font-family: var(--ag-mono);
+  font-size: 0.9em;
+  font-weight: 500;
+  color: var(--ag-code-text);
+  background-color: var(--ag-code-bg);
+  border: 1px solid var(--ag-code-edge);
+  border-radius: 7px;
+  padding-block: 1px;
+  box-shadow: none;
+}
+
+/* Codeblöcke */
+#code-node,
+.rn-code-node .EditorContainer,
+.rn-code-node .ReadOnlyEditorContainer {
+  background: var(--ag-codeblock-bg) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--ag-code-edge) !important;
+  border-radius: var(--ag-radius-md) !important;
+  font-family: var(--ag-mono);
+  font-size: 0.8125rem;
+}
+.rn-code-node__toolbox { background: transparent !important; }
+.rn-code-node__toolbox :is(button, .rn-code-node__copy-button) {
+  border-radius: 8px;
+  transition: background-color var(--ag-fast) ease, transform var(--ag-fast) var(--ag-ease);
+}
+.rn-code-node__toolbox :is(button, .rn-code-node__copy-button):hover { background: var(--ag-hover-bg); }
+.rn-code-node__toolbox :is(button, .rn-code-node__copy-button):active { transform: scale(0.92); }
+
+/* Cloze + Highlights */
+.cloze, .cloze-hint, .non-tested-cloze {
+  border-bottom: 2px solid var(--ag-accent);
+  padding-bottom: 0.5px;
+  transition: background-color var(--ag-fast) ease;
+}
+[class*="cloze-id"] { border-radius: 8px; padding-inline: 4px; }
+[class*="highlight-color--"] {
+  border-radius: 8px;
+  border-style: none solid;
+  border-width: 0 4px;
+  border-color: transparent;
+  padding-block: 1px;
+  color: #14172b;
+}
+mark[remnotemark="true"]:not([class*="text-color--"]):not([class*="highlight-color--"]):not([style*="color"]) {
+  color: inherit !important;
+}
+
+
+/* ==========================================================================
+   05  SIDEBAR-BUTTONS  (Hover-Glas · Shimmer · Press · Selected)
+   ========================================================================== */
+.document-sidebar__container #document-sidebar :is(
+  .rn-document-sidebar__top-link,
+  [data-test^="Document Sidebar Item"],
+  [data-test^="Document Sidebar Bottom"],
+  [class*="hover-active:bg-"],
+  [class*="hover-active:rn-clr-background"],
+  [class*="hover:rn-clr-background"],
+  [class*="hover:bg-"]
+):not(.rounded-full) {
+  position: relative;
+  border-radius: var(--ag-radius-sm) !important;
+  background-image: linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%) !important;
+  background-size: 260% 100% !important;
+  background-position: 130% 0 !important;
+  background-repeat: no-repeat !important;
+  transition:
+    transform 120ms var(--ag-ease),
+    background-color var(--ag-fast) ease,
+    box-shadow var(--ag-fast) ease,
+    --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+.document-sidebar__container #document-sidebar :is(
+  .rn-document-sidebar__top-link,
+  [data-test^="Document Sidebar Item"],
+  [data-test^="Document Sidebar Bottom"],
+  [class*="hover-active:bg-"],
+  [class*="hover-active:rn-clr-background"],
+  [class*="hover:rn-clr-background"],
+  [class*="hover:bg-"]
+):not(.rounded-full):hover {
+  background-color: var(--ag-hover-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-hover-edge), inset 0 1px 0 var(--ag-shimmer) !important;
+  background-position: -30% 0 !important; --ag-sh: var(--ag-shimmer);
+  transition:
+    transform 120ms var(--ag-ease),
+    background-color var(--ag-fast) ease,
+    box-shadow var(--ag-fast) ease,
+    background-position 700ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+.document-sidebar__container #document-sidebar :is(
+  .rn-document-sidebar__top-link,
+  [data-test^="Document Sidebar Item"],
+  [data-test^="Document Sidebar Bottom"],
+  [class*="hover-active:bg-"],
+  [class*="hover:bg-"]
+):not(.rounded-full):active {
+  transform: translateY(0.5px) scale(0.985) !important;
+  background-color: var(--ag-active-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-hover-edge), inset 0 2px 5px rgba(0,0,0,0.18) !important;
+}
+.document-sidebar__container #document-sidebar :is(
+  [data-test^="Document Sidebar Item"],
+  .rn-document-sidebar__top-link
+):is(
+  [class*=" bg-gray-"], [class^="bg-gray-"], [class*="dark:bg-gray-"],
+  [class*="rn-clr-background-elevation-"], [class*="rn-clr-background-light-accent"],
+  [aria-selected="true"], [data-selected="true"]
+) {
+  background-color: var(--ag-selected-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-selected-edge), inset 0 1px 0 var(--ag-shimmer), 0 4px 14px -6px var(--ag-accent-ring) !important;
+}
+
+
+/* ==========================================================================
+   06  HEADER- & ALLGEMEINE BUTTONS
+   Shimmer-Sweep, Lift beim Hover, federnder Press.
+   ========================================================================== */
+.rn-pane__top-bar :is(button, [role="button"], [class*="hover:bg-"], [class*="hover-active:bg-"],
+                      [class*="hover:rn-clr-background"], [class*="hover-active:rn-clr-background"]):not(.rounded-full),
+.rn-button:not(.rn-button--Primary):not(.rn-button--primary) {
+  border-radius: var(--ag-radius-sm) !important;
+  background-image: linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  transition:
+    transform var(--ag-fast) var(--ag-spring),
+    background-color var(--ag-fast) ease,
+    box-shadow var(--ag-fast) ease,
+    --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+.rn-pane__top-bar :is(button, [role="button"], [class*="hover:bg-"], [class*="hover-active:bg-"],
+                      [class*="hover:rn-clr-background"], [class*="hover-active:rn-clr-background"]):not(.rounded-full):hover,
+.rn-button:not(.rn-button--Primary):not(.rn-button--primary):hover {
+  background-color: var(--ag-hover-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-hover-edge), inset 0 1px 0 var(--ag-shimmer) !important;
+  background-position: -30% 0; --ag-sh: var(--ag-shimmer);
+  transform: translateY(-1px);
+  transition:
+    transform var(--ag-fast) var(--ag-spring),
+    background-color var(--ag-fast) ease,
+    box-shadow var(--ag-fast) ease,
+    background-position 700ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+.rn-pane__top-bar :is(button, [role="button"]):not(.rounded-full):active,
+.rn-button:not(.rn-button--Primary):not(.rn-button--primary):active {
+  transform: translateY(0.5px) scale(0.96) !important;
+  background-color: var(--ag-active-bg) !important;
+  transition-duration: 60ms !important;
+}
+
+/* Primäre Buttons: Akzent-Verlauf + Glow + Shimmer */
+.rn-button--Primary,
+.rn-button--primary {
+  position: relative;
+  color: var(--ag-on-accent) !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%),
+    var(--ag-accent-grad) !important;
+  background-size: 260% 100%, 100% 100% !important;
+  background-position: 130% 0, 0 0 !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid rgba(255,255,255,0.28) !important;
+  border-radius: var(--ag-radius-md) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 6px 18px -4px var(--ag-accent-ring) !important;
+  transition: transform var(--ag-fast) var(--ag-spring), box-shadow var(--ag-med) var(--ag-ease), filter var(--ag-fast) ease, --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+.dark .rn-button--Primary, .dark .rn-button--primary { color: #0b0d1d !important; }
+.rn-button--Primary:hover,
+.rn-button--primary:hover {
+  transform: translateY(-1px) scale(1.015);
+  filter: saturate(1.15) brightness(1.05);
+  background-position: -30% 0, 0 0 !important; --ag-sh: rgba(255,255,255,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 28px -4px var(--ag-accent-ring) !important;
+  transition: transform var(--ag-fast) var(--ag-spring), box-shadow var(--ag-med) var(--ag-ease), filter var(--ag-fast) ease, background-position 800ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+.rn-button--Primary:active,
+.rn-button--primary:active {
+  transform: translateY(0.5px) scale(0.97) !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.25), 0 2px 8px -2px var(--ag-accent-ring) !important;
+}
+
+/* Editor-Gutter: runder + Button, Bullet-Hover */
+.rn-editor__insert-btn {
+  border-radius: 999px !important;
+  transition: transform var(--ag-fast) var(--ag-spring), background-color var(--ag-fast) ease !important;
+}
+.rn-editor__insert-btn:hover { transform: scale(1.18) rotate(90deg); background-color: var(--ag-accent-soft) !important; }
+.rn-editor__insert-btn:active { transform: scale(0.9) rotate(90deg); }
+.rn-rem-icon-bullet, .rem-bullet {
+  transition: transform var(--ag-fast) var(--ag-spring);
+}
+.rn-rem-icon-bullet:hover, .rem-bullet:hover { transform: scale(1.25); }
+
+
+/* ==========================================================================
+   07  SCHWEBENDE FORMATIERUNGSLEISTE
+   ========================================================================== */
+.rn-floating-toolbar-wrapper { bottom: 36px !important; }
+
+.rn-floating-toolbar.rn-floating-toolbar {
+  background: var(--ag-glass-popup) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate)) !important;
+  backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate)) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 20px;
+  box-shadow: var(--ag-inner), var(--ag-shadow-pop) !important;
+}
+.rn-floating-toolbar.rn-floating-toolbar.rounded-full { border-radius: 9999px; }
+
+.rn-floating-toolbar :is(button, [role="button"], [class*="hover-active:bg-"], [class*="hover:bg-"],
+                         [class*="hover:rn-clr-background"], [class*="hover-active:rn-clr-background"]):not(.rounded-full) {
+  border-radius: 12px !important;
+  background-image: linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  transition: transform var(--ag-fast) var(--ag-spring), background-color var(--ag-fast) ease, box-shadow var(--ag-fast) ease, --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+.rn-floating-toolbar :is(button, [role="button"], [class*="hover-active:bg-"], [class*="hover:bg-"],
+                         [class*="hover:rn-clr-background"], [class*="hover-active:rn-clr-background"]):hover {
+  background-color: var(--ag-hover-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-hover-edge), inset 0 1px 0 var(--ag-shimmer) !important;
+  background-position: -30% 0; --ag-sh: var(--ag-shimmer);
+  transform: translateY(-2px);
+  transition: transform var(--ag-fast) var(--ag-spring), background-color var(--ag-fast) ease, box-shadow var(--ag-fast) ease, background-position 700ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+.rn-floating-toolbar :is(button, [role="button"]):active {
+  transform: translateY(0) scale(0.92) !important;
+  background-color: var(--ag-active-bg) !important;
+}
+.rn-floating-toolbar:not(.rounded-full) :is(.rn-clr-background-secondary, .rn-clr-background-tertiary, [class*=" bg-gray-"], [class^="bg-gray-"]):is(button, [role="button"]) {
+  background-color: var(--ag-selected-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-selected-edge) !important;
+}
+.rn-floating-toolbar [data-test="Floating Toolbar Tools"] + div:not(:empty) {
+  border-left: 1px solid var(--ag-glass-border) !important;
+}
+
+
+/* ==========================================================================
+   08  MENÜS, POPUPS, TOOLTIPS, OMNIBAR
+   ========================================================================== */
+.rn-popup:has(.rn-popup__content) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: var(--ag-shadow-pop) !important;
+}
+
+.rn-popup__content,
+.rn-clr-shadow-menu:not(:has(.rn-popup__content)):not(.rn-floating-toolbar),
+.rn-doc-menu:not(:has(.rn-popup__content)),
+.rn-sort-popup:not(:has(.rn-popup__content)),
+.rn-paste-popup:not(:has(.rn-popup__content)) {
+  background-color: var(--ag-glass-popup) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate)) !important;
+  backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate)) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--ag-inner) !important;
+  box-sizing: border-box !important;
+  transform-origin: top center;
+  animation: ag-pop-in 220ms var(--ag-ease) backwards;
+}
+.rn-clr-shadow-menu:not(:has(.rn-popup__content)):not(.rn-floating-toolbar),
+.rn-doc-menu:not(:has(.rn-popup__content)),
+.rn-sort-popup:not(:has(.rn-popup__content)),
+.rn-paste-popup:not(:has(.rn-popup__content)) {
+  box-shadow: var(--ag-inner), var(--ag-shadow-pop) !important;
+}
+
+:is(.rn-popup__content, .rn-clr-shadow-menu) :is(.rn-clr-background-primary, .dark\:rn-clr-background-primary:not(.rn-button):not(button):not(input)):not(.rn-popup__content) {
+  background-color: transparent !important;
+}
+.rn-popup__content .border-gray-10 { border-color: var(--ag-glass-edge) !important; }
+
+:is(.rn-popup__content, .rn-clr-shadow-menu, .rn-doc-menu) :is(
+  .basic-menu-option, [role="menuitem"], [role="option"],
+  [class*="hover-active:bg-"], [class*="hover:bg-"],
+  [class*="hover:rn-clr-background"], [class*="hover-active:rn-clr-background"]
+):not(.rounded-full):not([class*="highlight-color--"]):not([style*="background-color"]) {
+  border-radius: 10px !important;
+  background-image: linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  transition: transform var(--ag-fast) var(--ag-ease), background-color var(--ag-fast) ease, box-shadow var(--ag-fast) ease, --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+:is(.rn-popup__content, .rn-clr-shadow-menu, .rn-doc-menu) :is(
+  .basic-menu-option, [role="menuitem"], [role="option"],
+  [class*="hover-active:bg-"], [class*="hover:bg-"],
+  [class*="hover:rn-clr-background"], [class*="hover-active:rn-clr-background"]
+):not(.rounded-full):not([class*="highlight-color--"]):not([style*="background-color"]):hover {
+  background-color: var(--ag-hover-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-hover-edge) !important;
+  background-position: -30% 0; --ag-sh: var(--ag-shimmer);
+  transform: translateX(2px);
+  transition: transform var(--ag-fast) var(--ag-ease), background-color var(--ag-fast) ease, box-shadow var(--ag-fast) ease, background-position 700ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+:is(.rn-popup__content, .rn-clr-shadow-menu, .rn-doc-menu) :is(.basic-menu-option, [role="menuitem"], [role="option"]):active {
+  transform: scale(0.98) !important;
+  background-color: var(--ag-active-bg) !important;
+}
+
+/* Tooltips */
+.rn-tooltip.rn-tooltip {
+  --rn-tooltip-background: var(--ag-glass-strong);
+  --rn-tooltip-border: var(--ag-glass-border);
+  color: var(--ag-text);
+  -webkit-backdrop-filter: blur(18px) saturate(var(--ag-saturate));
+  backdrop-filter: blur(18px) saturate(var(--ag-saturate));
+  border-radius: 10px;
+  box-shadow: var(--ag-shadow-pop);
+}
+
+/* Modal-Overlay mit sanftem Blur */
+.ReactModal__Overlay, [class*="modal-overlay"], [data-radix-dialog-overlay] {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 220ms ease;
+}
+
+
+/* ==========================================================================
+   09  FLASHCARDS / QUEUE
+   ========================================================================== */
+[data-test="Beautiful Queue Page"] .rn-queue.queue-beautiful-box {
+  background-color: var(--ag-glass) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate));
+  backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate));
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: var(--ag-radius) !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow) !important;
+  animation: ag-card-in 520ms var(--ag-ease) backwards;
+}
+
+/* "Antwort zeigen" */
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"] {
+  position: relative;
+  color: var(--ag-on-accent) !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%),
+    var(--ag-accent-grad) !important;
+  background-size: 260% 100%, 100% 100% !important;
+  background-position: 130% 0, 0 0 !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 24px -6px var(--ag-accent-ring) !important;
+  animation: ag-glow 3.2s ease-in-out infinite;
+  transition: transform var(--ag-fast) var(--ag-spring), filter var(--ag-fast) ease, --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: saturate(1.15) brightness(1.06);
+  background-position: -30% 0, 0 0 !important; --ag-sh: rgba(255,255,255,0.55);
+  transition: transform var(--ag-fast) var(--ag-spring), filter var(--ag-fast) ease, background-position 800ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:active {
+  transform: translateY(1px) scale(0.97) !important;
+  animation: none;
+}
+
+/* Bewertungs-Buttons */
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) { gap: 10px !important; }
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn {
+  --btn-tint: var(--ag-accent);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ag-glass-strong) !important;
+  background-image: linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%) !important;
+  background-size: 260% 100% !important;
+  background-position: 130% 0 !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--ag-inner), 0 4px 14px -4px rgba(30,40,100,0.25) !important;
+  transition: transform var(--ag-fast) var(--ag-spring), background-color var(--ag-fast) ease, border-color var(--ag-fast) ease, box-shadow var(--ag-med) var(--ag-ease), --ag-sh 340ms ease, background-position 0s 340ms !important;
+}
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  background-position: -30% 0 !important; --ag-sh: var(--ag-shimmer);
+  border-color: color-mix(in srgb, var(--btn-tint) 55%, transparent) !important;
+  background-color: color-mix(in srgb, var(--btn-tint) 14%, var(--ag-glass-strong)) !important;
+  box-shadow: var(--ag-inner), 0 12px 28px -8px color-mix(in srgb, var(--btn-tint) 60%, transparent) !important;
+  transition: transform var(--ag-fast) var(--ag-spring), background-color var(--ag-fast) ease, border-color var(--ag-fast) ease, box-shadow var(--ag-med) var(--ag-ease), background-position 800ms var(--ag-ease), --ag-sh 160ms ease !important;
+}
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:active {
+  transform: translateY(0) scale(0.95) !important;
+  transition-duration: 60ms !important;
+}
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--forgotten,
+[data-test="Beautiful Queue Page"] [data-test="accuracy-button-0"]   { --btn-tint: var(--ag-bad); }
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--partial,
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--hard,
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--partially-recalled,
+[data-test="Beautiful Queue Page"] [data-test="accuracy-button-0.5"] { --btn-tint: var(--ag-mid); }
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--with-effort,
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--recalled,
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--good,
+[data-test="Beautiful Queue Page"] [data-test="accuracy-button-1"]   { --btn-tint: var(--ag-good); }
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--immediately,
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn--easy,
+[data-test="Beautiful Queue Page"] [data-test="accuracy-button-1.5"] { --btn-tint: var(--ag-great); }
+
+/* Mehrfachauswahl */
+[data-test^="multiple-choice-option-choice-"] {
+  border-radius: 14px !important;
+  transition: transform var(--ag-fast) var(--ag-spring), box-shadow var(--ag-med) var(--ag-ease), background-color var(--ag-fast) ease !important;
+}
+[data-test^="multiple-choice-option-choice-"]:hover {
+  transform: translateY(-2px);
+  background-color: var(--ag-hover-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-hover-edge), 0 8px 20px -8px var(--ag-accent-ring) !important;
+}
+
+/* Flashcards-Startseite, Tabs, Karten-Tabelle */
+[data-test^="flashcards-home-tab-"],
+[data-test$=" Tab"] {
+  border-radius: 12px !important;
+  transition: background-color var(--ag-fast) ease, transform var(--ag-fast) var(--ag-spring), box-shadow var(--ag-fast) ease !important;
+}
+[data-test^="flashcards-home-tab-"]:hover,
+[data-test$=" Tab"]:hover { background-color: var(--ag-hover-bg) !important; transform: translateY(-1px); }
+
+[data-test="card-table-row"] { transition: background-color var(--ag-fast) ease; }
+[data-test="card-table-row"]:hover { background-color: var(--ag-hover-bg) !important; }
+[data-test="card-table-floating-toolbar"] {
+  background: var(--ag-glass-popup) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate));
+  backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate));
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow-pop) !important;
+}
+
+
+/* --- Queue: transluzente Frosted-Karte mit runden Ecken --- */
+.rn-pane__body:has([data-test="Beautiful Queue Page"]),
+.rn-flashcards-page-container:has([data-test="Beautiful Queue Page"]) {
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--ag-radius) !important;
+  overflow: hidden !important;
+}
+[data-test="Beautiful Queue Page"] {
+  background: transparent !important;
+  border-radius: var(--ag-radius) !important;
+  overflow: hidden !important;
+}
+[data-test="Beautiful Queue Page"] > :is(div, section) {
+  background-color: transparent !important;
+  border-radius: var(--ag-radius) !important;
+}
+[data-test="Beautiful Queue Page"] .rn-queue.queue-beautiful-box,
+[data-test="Beautiful Queue Page"] .rn-clr-background-elevation-5[class*="rounded-"] {
+  background-color: var(--ag-glass) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+  backdrop-filter: blur(34px) saturate(190%) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: var(--ag-radius) !important;
+  overflow: hidden !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow) !important;
+}
+/* Innenflächen der Karte durchsichtig, damit das Glas durchscheint */
+[data-test="Beautiful Queue Page"] .rn-queue.queue-beautiful-box :is(
+  .rn-clr-background-primary, .rn-clr-background-secondary, .rn-clr-background-tertiary,
+  [class*="rn-clr-background-elevation-"], .queue-beautiful-scroll-surface, .spaced-repetition__bottom
+):not(.rn-button):not(button):not(.rn-queue__answer-btn):not([class*="highlight-color--"]) {
+  background-color: transparent !important;
+}
+[data-test="Beautiful Queue Page"] .beautiful-queue-bottom-fade-mask__gradient,
+[data-test="Beautiful Queue Page"] .beautiful-queue-bottom-fade-mask__solid {
+  background: transparent !important;
+}
+[data-test="Beautiful Queue Page"] .beautiful-flashcard-insights-panel {
+  background: var(--ag-glass-strong) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--ag-glass-border) !important;
+  border-radius: 22px 22px 0 0 !important;
+}
+[data-test="Beautiful Queue Page"] .beautiful-flashcard-insights-panel pre {
+  background: var(--ag-codeblock-bg) !important;
+  border: 1px solid var(--ag-code-edge) !important;
+  border-radius: 12px !important;
+}
+/* Bewertungs-Buttons transluzenter */
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn {
+  background-color: color-mix(in srgb, var(--btn-tint) 7%, var(--ag-glass)) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+[data-test="Beautiful Queue Page"] :is(.beautiful-queue-accuracy-buttons, .rn-queue__answer-btns) .rn-queue__answer-btn:hover {
+  background-color: color-mix(in srgb, var(--btn-tint) 20%, var(--ag-glass)) !important;
+}
+/* Sekundäre Buttons der unteren Leiste */
+[data-test="Beautiful Queue Page"] .spaced-repetition__bottom .rn-button:not(.rn-button--Primary):not(.rn-button--primary) {
+  background-color: var(--ag-glass) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 14px !important;
+}
+
+
+/* ==========================================================================
+   10  EINGABEFELDER & FOKUS
+   ========================================================================== */
+input[type="text"], input[type="search"], input[type="url"], input:not([type]), textarea {
+  background-color: var(--ag-field-bg);
+  border-radius: 12px;
+  transition: box-shadow var(--ag-med) var(--ag-ease), background-color var(--ag-fast) ease;
+}
+input[type="text"]:focus, input[type="search"]:focus, input[type="url"]:focus, input:not([type]):focus, textarea:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--ag-accent-ring), 0 6px 20px -8px var(--ag-accent-ring);
+}
+:focus-visible { outline: 2px solid var(--ag-accent-ring); outline-offset: 2px; border-radius: 8px; }
+
+/* Checkboxen / Todo */
+input[type="checkbox"] { accent-color: var(--ag-accent); transition: transform var(--ag-fast) var(--ag-spring); }
+input[type="checkbox"]:active { transform: scale(0.85); }
+
+
+/* ==========================================================================
+   12  CMD+K / OMNIBAR  (Spotlight-Glas)
+   ========================================================================== */
+#Popup:has([data-cy="omnibar"]) {
+  background: color-mix(in srgb, var(--ag-base) 38%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  animation: ag-fade 220ms ease backwards;
+}
+#PopupContent:has([data-cy="omnibar"]) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 26px !important;
+  box-shadow: var(--ag-shadow-pop), 0 40px 90px -30px var(--ag-accent-ring) !important;
+  animation: ag-spot-in 300ms var(--ag-ease) backwards;
+}
+[data-cy="omnibar"] {
+  position: relative !important;
+  overflow: hidden !important;
+  background-color: var(--ag-glass-popup) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--ag-inner) !important;
+}
+/* Alle Innenflächen durchsichtig */
+[data-cy="omnibar"] :is(.rn-omnibar__content, .rn-omnibar__top-bar, #search-results__list, .rn__search_omnibar--footer,
+                        .rn-clr-background-primary, .rn-clr-background-secondary, [class*="rn-clr-background-elevation-"]) {
+  background-color: transparent !important;
+}
+[data-cy="omnibar"] .rn-omnibar__top-bar {
+  border: none !important;
+  border-bottom: 1px solid var(--ag-glass-edge) !important;
+  padding-block: 6px;
+}
+[data-cy="omnibar"] .rn__search_omnibar--footer {
+  border: none !important;
+  border-top: 1px solid var(--ag-glass-edge) !important;
+  background: color-mix(in srgb, var(--ag-glass) 50%, transparent) !important;
+}
+/* Eingabefeld: kein Pillen-Rahmen, kein Fokus-Ring */
+[data-cy="omnibar"] input,
+[data-cy="omnibar"] [data-test="omnibar-input"] {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--ag-text) !important;
+  font-family: var(--ag-font);
+  font-size: 1.05rem;
+}
+[data-cy="omnibar"] input::placeholder { color: var(--ag-text-dim) !important; opacity: 0.7; }
+[data-cy="omnibar"] :focus-visible { outline: none !important; }
+
+[data-cy="omnibar"] #search-results__list { padding: 8px 10px !important; }
+
+/* Zeilen: Ruhezustand völlig transparent (kein "alles markiert") */
+[data-cy="omnibar"] :is([data-cmdopt-selected], [data-test^="rem-search-option-"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 14px !important;
+  transition: background-color var(--ag-fast) ease, box-shadow var(--ag-fast) ease, transform var(--ag-fast) var(--ag-ease) !important;
+}
+[data-cy="omnibar"] #search-results__list div:has(> [data-test^="rem-search-option-"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-cy="omnibar"] :is([data-cmdopt-selected], [data-test^="rem-search-option-"]):hover {
+  background-color: var(--ag-hover-bg) !important;
+  transform: translateX(2px);
+}
+/* Aktive Auswahl (Pfeiltasten) */
+[data-cy="omnibar"] :is([data-cmdopt-selected="true"], .selected-search-result-item, [aria-selected="true"]):not(:has([data-cmdopt-selected])),
+[data-cy="omnibar"] .selected-search-result-item [data-test^="rem-search-option-"] {
+  background-color: var(--ag-selected-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--ag-selected-edge), inset 0 1px 0 var(--ag-shimmer), 0 6px 18px -8px var(--ag-accent-ring) !important;
+}
+[data-cy="omnibar"] :is([data-cmdopt-selected], [data-test^="rem-search-option-"]):active {
+  transform: scale(0.99) !important;
+  background-color: var(--ag-active-bg) !important;
+}
+/* Abschnittstitel, Kürzel-Badges, Tastenkürzel */
+[data-cy="omnibar"] :is(kbd, .rn-clr-border-opaque:not(.h-8)) {
+  background-color: color-mix(in srgb, var(--ag-glass-strong) 70%, transparent) !important;
+  border: 1px solid var(--ag-glass-edge) !important;
+  border-radius: 7px !important;
+  box-shadow: var(--ag-inner) !important;
+}
+[data-cy="omnibar"] :is([data-type="document"].rn-clr-border-opaque, .rn-clr-border-opaque.h-8.w-8) {
+  background-color: var(--ag-accent-soft) !important;
+  border-color: transparent !important;
+  border-radius: 10px !important;
+}
+
+@keyframes ag-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ag-spot-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.965); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ==========================================================================
+   11  KEYFRAMES & REDUCED MOTION
+   ========================================================================== */
+@property --ag-sh {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(255, 255, 255, 0);
+}
+
+@keyframes ag-aurora {
+  0%   { transform: translate3d(0, 0, 0)        rotate(0deg)   scale(1);    }
+  33%  { transform: translate3d(3%, -2%, 0)     rotate(4deg)   scale(1.06); }
+  66%  { transform: translate3d(-3%, 3%, 0)     rotate(-3deg)  scale(1.02); }
+  100% { transform: translate3d(2%, 2%, 0)      rotate(6deg)   scale(1.08); }
+}
+@keyframes ag-card-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ag-card-in-right {
+  from { opacity: 0; transform: translateX(16px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ag-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ag-tip-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ag-glow {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 24px -6px var(--ag-accent-ring); }
+  50%      { box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 12px 34px -4px var(--ag-accent-ring); }
+}
+
+
+
+/* ==========================================================================
+   13  V1.2 — ECKEN, TOOLTIPS, EINHEITLICHES GLAS, MEHR BEWEGUNG
+   ========================================================================== */
+
+/* --- Runde Ecken für ALLE Menü-/Popup-Typen, Inhalt wird sauber beschnitten --- */
+.rn-popup,
+.rn-popup__content,
+.rn-clr-shadow-menu:not(.rn-floating-toolbar),
+.rn-doc-menu, .rn-sort-popup, .rn-paste-popup,
+[role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] > div {
+  border-radius: 18px !important;
+}
+.rn-popup__content,
+.rn-clr-shadow-menu:not(.rn-floating-toolbar),
+.rn-doc-menu, .rn-sort-popup, .rn-paste-popup,
+[role="menu"], [role="listbox"] {
+  overflow: hidden;
+  background-color: var(--ag-glass-popup) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate)) !important;
+  backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate)) !important;
+  border: 1px solid var(--ag-glass-border) !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow-pop) !important;
+}
+/* Wenn .rn-popup bereits einen .rn-popup__content enthält: Außenhülle neutral, aber gleich rund */
+.rn-popup:has(.rn-popup__content) { overflow: hidden !important; background: transparent !important; border: none !important; }
+:is(.rn-popup__content, .rn-clr-shadow-menu, .rn-doc-menu, .rn-sort-popup, .rn-paste-popup, [role="menu"]) > :is(div, ul, section) {
+  background-color: transparent !important;
+  border-radius: inherit;
+}
+/* Verschachtelter .rn-popup__content bekommt keine zweite Box */
+.rn-popup__content .rn-popup__content { box-shadow: none !important; border: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; }
+
+/* --- Tooltips: kein Nachleuchten, sofort weg --- */
+.rn-tooltip.rn-tooltip,
+.tippy-box.rn-tooltip,
+[data-tippy-root] .tippy-box {
+  animation: none !important;
+  transition-duration: 90ms !important;
+  transition-delay: 0s !important;
+}
+.rn-tooltip[data-state="hidden"],
+.tippy-box[data-state="hidden"],
+[data-tippy-root]:has(.tippy-box[data-state="hidden"]) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 70ms ease, visibility 0s 70ms !important;
+}
+[data-tippy-root], .tippy-box { pointer-events: none; }
+
+/* --- Rotierender Glow-Ring (Akzent-Buttons, Auswahl) --- */
+.rn-button--Primary,
+.rn-button--primary,
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"] {
+  border: 2px solid transparent !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(105deg, transparent 35%, var(--ag-sh) 50%, transparent 65%),
+    var(--ag-accent-grad),
+    conic-gradient(from var(--ag-angle), rgba(255,255,255,0.15), rgba(255,255,255,0.95) 12%, rgba(255,255,255,0.15) 28%, rgba(255,255,255,0.15) 62%, rgba(255,255,255,0.9) 78%, rgba(255,255,255,0.15)) !important;
+  background-size: 260% 100%, 100% 100%, 100% 100% !important;
+  background-position: 130% 0, 0 0, 0 0 !important;
+  background-origin: padding-box, padding-box, border-box !important;
+  background-clip: padding-box, padding-box, border-box !important;
+  animation: ag-spin var(--ag-angle-speed) linear infinite;
+}
+.rn-button--Primary:hover,
+.rn-button--primary:hover,
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:hover {
+  background-position: -30% 0, 0 0, 0 0 !important;
+  animation-duration: 2.2s;
+}
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"] {
+  animation: ag-spin var(--ag-angle-speed) linear infinite, ag-glow 3.2s ease-in-out infinite;
+}
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"]:active { animation: none; }
+
+/* Ausgewählte Sidebar-Zeile: atmender Akzent-Balken */
+.document-sidebar__container #document-sidebar :is([data-test^="Document Sidebar Item"], .rn-document-sidebar__top-link):is(
+  [class*=" bg-gray-"], [class^="bg-gray-"], [class*="dark:bg-gray-"],
+  [class*="rn-clr-background-elevation-"], [class*="rn-clr-background-light-accent"], [aria-selected="true"], [data-selected="true"]
+) {
+  animation: ag-breathe 4.5s ease-in-out infinite;
+}
+
+/* Icons in Buttons reagieren auf Hover */
+:is(button, [role="button"], .rn-button, [data-test^="Document Sidebar"], .rn-document-sidebar__top-link) svg {
+  transition: transform 260ms var(--ag-spring), color 140ms ease;
+  transform-origin: center;
+}
+:is(button, [role="button"], .rn-button, [data-test^="Document Sidebar"], .rn-document-sidebar__top-link):hover svg {
+  transform: scale(1.14) rotate(-6deg);
+}
+:is(button, [role="button"], .rn-button):active svg { transform: scale(0.88); transition-duration: 80ms; }
+
+/* Bewertungs-Buttons: weicher Puls auf dem Hover-Glow */
+[data-test="Beautiful Queue Page"] .rn-queue__answer-btn:hover { animation: ag-hover-pulse 1.8s ease-in-out infinite; }
+
+/* Karten-Tabellen/Menüs: gestaffeltes Einblenden */
+.rn-popup__content [role="menuitem"], .rn-popup__content .basic-menu-option, .rn-clr-shadow-menu .basic-menu-option {
+  animation: ag-item-in 260ms var(--ag-ease) backwards;
+}
+.rn-popup__content :is([role="menuitem"], .basic-menu-option):nth-child(2), .rn-clr-shadow-menu .basic-menu-option:nth-child(2) { animation-delay: 25ms; }
+.rn-popup__content :is([role="menuitem"], .basic-menu-option):nth-child(3), .rn-clr-shadow-menu .basic-menu-option:nth-child(3) { animation-delay: 50ms; }
+.rn-popup__content :is([role="menuitem"], .basic-menu-option):nth-child(4), .rn-clr-shadow-menu .basic-menu-option:nth-child(4) { animation-delay: 75ms; }
+.rn-popup__content :is([role="menuitem"], .basic-menu-option):nth-child(5), .rn-clr-shadow-menu .basic-menu-option:nth-child(5) { animation-delay: 100ms; }
+.rn-popup__content :is([role="menuitem"], .basic-menu-option):nth-child(n+6), .rn-clr-shadow-menu .basic-menu-option:nth-child(n+6) { animation-delay: 125ms; }
+
+/* Omnibar-Zeilen gestaffelt */
+[data-cy="omnibar"] #search-results__list [data-cmdopt-selected] { animation: ag-item-in 300ms var(--ag-ease) backwards; }
+[data-cy="omnibar"] #search-results__list [data-cmdopt-selected]:nth-child(-n+8) { animation-delay: calc(var(--i, 0) * 20ms); }
+
+/* Header-Karte: feiner Lichtstreif, der alle paar Sekunden über das Glas wandert */
+.rn-pane__top-bar { position: relative; }
+.rn-pane__top-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 40%, var(--ag-shimmer) 50%, transparent 60%);
+  background-size: 300% 100%;
+  background-position: 180% 0;
+  opacity: 0.55;
+  pointer-events: none;
+  animation: ag-sweep 11s ease-in-out infinite;
+}
+
+@property --ag-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+@keyframes ag-spin    { to { --ag-angle: 360deg; } }
+@keyframes ag-aurora-b {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.05); }
+  50%  { transform: translate3d(-4%, 3%, 0) rotate(-8deg) scale(1); }
+  100% { transform: translate3d(3%, -3%, 0) rotate(5deg) scale(1.1); }
+}
+@keyframes ag-twinkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.95; } }
+@keyframes ag-breathe {
+  0%, 100% { box-shadow: inset 0 0 0 1px var(--ag-selected-edge), inset 0 1px 0 var(--ag-shimmer), 0 4px 14px -6px var(--ag-accent-ring); }
+  50%      { box-shadow: inset 0 0 0 1px var(--ag-selected-edge), inset 0 1px 0 var(--ag-shimmer), 0 6px 22px -4px var(--ag-accent-ring); }
+}
+@keyframes ag-hover-pulse {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.08) saturate(1.1); }
+}
+@keyframes ag-item-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ag-sweep {
+  0%, 62%  { background-position: 180% 0; }
+  100%     { background-position: -80% 0; }
+}
+
+
+
+/* ==========================================================================
+   14  V1.3 — RemNote-DESIGN-TOKENS, RUNDE BUTTONS, DIALOGE, PARTIKEL
+   RemNote definiert seine Farben als CSS-Variablen auf dem Wrapper mit der
+   Klasse light/dark. Die doppelte Klasse hebt die Spezifität über RemNotes
+   eigene Regel, damit die Überschreibung in jeder Reihenfolge greift.
+   Dadurch werden auch Flächen transluzent, die keine bekannte Klasse haben
+   (Flashcard-Menüs, Queue-Innenleben, Editor-Container).
+   ========================================================================== */
+:root,
+.light.light,
+.dark.dark {
+  --rn-clr-background-primary:   color-mix(in srgb, var(--ag-base) 40%, transparent);
+  --rn-clr-background-secondary: var(--ag-glass);
+  --rn-clr-background-tertiary:  var(--ag-glass);
+  --rn-clr-background-elevation-5:   var(--ag-glass-popup);
+  --rn-clr-background-elevation-10:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-15:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-20:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-30:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-40:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-50:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-60:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-70:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-80:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-90:  var(--ag-glass-popup);
+  --rn-clr-background-elevation-100: var(--ag-glass-popup);
+  --rn-clr-background--hovered:  var(--ag-hover-bg);
+  --rn-clr-background--focused:  var(--ag-selected-bg);
+  --rn-clr-background--pressed:  var(--ag-active-bg);
+  --rn-clr-background-primary--hovered: var(--ag-hover-bg);
+  --rn-clr-background-accent:       var(--ag-accent);
+  --rn-clr-background-light-accent: var(--ag-accent-soft);
+  --rn-clr-content-primary:   var(--ag-text);
+  --rn-clr-content-secondary: var(--ag-text-dim);
+  --rn-clr-content-tertiary:  var(--ag-text-dim);
+  --rn-clr-content-accent:    var(--ag-accent);
+  --rn-clr-border-opaque:     var(--ag-glass-edge);
+  --rn-clr-border-selected:   var(--ag-accent);
+  --rn-clr-border-accent:     var(--ag-accent);
+  --current-background-color: var(--ag-codeblock-bg);
+}
+
+/* --- Alle Buttons rund (Flashcard-Menüs, Queue, Popups, Dialoge) --- */
+button:not(.rounded-full):not([class*="rounded-full"]):not([class*="rounded-["]),
+[role="button"]:not(.rounded-full):not([class*="rounded-full"]):not([class*="rounded-["]),
+.rn-button:not(.rounded-full),
+[role="tab"], [role="menuitem"], [role="option"], [role="switch"] + *,
+.queue__close-button, .queue__sidebar-button, .queue__badge, .rn-queue__card-counter,
+[data-test^="Flashcards Home "], [data-test^="flashcards-home-tab-"], [data-test^="card-table-quick-filter-"],
+[data-test$=" More Actions Button"], [data-test="document-menu-button-trigger"],
+[data-test="card-table-settings-button"], [data-test="card-table-toolbar-practice-button"],
+[data-test="Exam Calendar Today Button"], [data-test="Flashcards Home Goal Practice Button"] {
+  border-radius: 12px;
+}
+[data-test="Beautiful Queue Page"] :is(button, [role="button"], .rn-button, [class*="hover"]):not(.rounded-full):not([class*="rounded-full"]) {
+  border-radius: 12px !important;
+}
+
+/* --- Dialoge, Karten, Einstellungen, Menüs: Rundung + Beschnitt + Glas --- */
+.rn-dialog, .rn-settings, .rn-card, .rn-document-preview,
+[role="dialog"], [data-test="Exam Scheduler Config"], [data-test="Choose Exam Source Popup"] {
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+.rn-dialog, .rn-settings, [role="dialog"] {
+  background-color: var(--ag-glass-popup) !important;
+  background-image: var(--ag-sheen) !important;
+  -webkit-backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate));
+  backdrop-filter: blur(var(--ag-blur-pop)) saturate(var(--ag-saturate));
+  border: 1px solid var(--ag-glass-border) !important;
+  box-shadow: var(--ag-inner), var(--ag-shadow-pop) !important;
+}
+/* Jedes Element mit Tailwind-Klasse rounded-none/rounded-sm in Menüs bekommt Rundung zurück */
+:is(.rn-popup__content, .rn-clr-shadow-menu, .rn-doc-menu, [role="menu"], [role="dialog"], [data-test="Beautiful Queue Page"]) :is(.rounded-none, .rounded-sm, .rounded, .rounded-md):not(.rounded-full) {
+  border-radius: 12px !important;
+}
+
+/* --- Optionale Partikel-Ebene (nur aktiv mit --ag-particles: 1 im Plugin) --- */
+html[data-ag-particles] body::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 1,
+  "id": "aurora-glass-plugin",
+  "name": "Aurora Glass",
+  "author": "Alexander Hopster",
+  "description": "Frosted-Glass-Theme mit animiertem Aurora-Hintergrund, Glas-Karten und Button-Animationen. Mit Einstellungen für Akzentfarbe, Glas-Transparenz, Animationsstärke und Partikel.",
+  "repoUrl": "https://github.com/HerrHopster/remnote-aurora-glass",
+  "version": {
+    "major": 1,
+    "minor": 3,
+    "patch": 1
+  },
+  "theme": [
+    "light",
+    "dark"
+  ],
+  "enableOnMobile": false,
+  "requestNative": false,
+  "requiredScopes": []
+}

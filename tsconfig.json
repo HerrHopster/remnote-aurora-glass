@@ -1,0 +1,1 @@
+{ "compilerOptions": { "target":"esnext","module":"esnext","jsx":"react-jsx","moduleResolution":"bundler","strict":true,"noEmit":true,"skipLibCheck":true,"esModuleInterop":true }, "include":["src"] }
