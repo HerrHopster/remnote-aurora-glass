@@ -4,9 +4,8 @@ import { compose, DEFAULTS, type Accent, type Motion, type FontChoice } from '..
 const CSS_KEY = 'aurora-glass';
 const S = { accent: 'ag-accent', glass: 'ag-glass', motion: 'ag-motion', particles: 'ag-particles', font: 'ag-font' };
 
-let lastCss = '';
-
 async function onActivate(plugin: ReactRNPlugin) {
+  let lastCss = '';
   await plugin.settings.registerDropdownSetting({
     id: S.accent, title: 'Akzentfarbe', description: 'Farbe für Buttons, Auswahl und Aurora-Hintergrund.',
     defaultValue: DEFAULTS.accent,
@@ -57,8 +56,8 @@ async function onActivate(plugin: ReactRNPlugin) {
     });
     // Nur neu registrieren, wenn sich das CSS wirklich ändert: ein erneutes Setzen startet alle Animationen von vorn.
     if (css === lastCss) return;
-    lastCss = css;
     await p.app.registerCSS(CSS_KEY, css);
+    lastCss = css;
   });
 }
 

@@ -1,0 +1,31 @@
+#tab-bar-container { background:transparent !important; border-color:var(--ag-line) !important; }
+#content .content__page:has(.rn-flashcards-page-container) {
+  border-radius:var(--ag-frame) !important; background:transparent !important;
+}
+.rn-flashcards-page-container { border-radius:var(--ag-frame) !important; overflow-x:hidden; }
+.rn-pane__body .rn-flashcards-page-container,
+.rn-flashcards-page-container > div:first-child:not(.border,[data-test]),
+.rn-flashcards-page-container :is([data-test$=" Deck Section"],[data-test="card-table"]) {
+  background:transparent !important;
+}
+.rn-flashcards-page-container [data-test^="flashcards-home-tab-"] {
+  background:transparent !important; box-shadow:none !important; border-radius:0 !important;
+  border-bottom:2px solid transparent !important;
+}
+.rn-flashcards-page-container [data-test^="flashcards-home-tab-"]:is(.rn-clr-border-accent,[aria-selected="true"],[data-state="active"]) {
+  color:var(--ag-text) !important; border-bottom-color:var(--ag-a) !important;
+}
+.rn-flashcards-page-container [data-test^="flashcards-home-tab-"]:hover { color:var(--ag-a) !important; }
+.rn-flashcards-page-container :is([data-test="card-table-row"],[data-test^="card-table-quick-filter-"]):hover {
+  background-color:var(--ag-tint) !important;
+}
+.rn-flashcards-page-container :is(.rounded-xl.border,.rounded-2xl.border,[data-test="Flashcards Home Weekly Summary Card"],[data-test="Streak Freezes Statistics"]),
+:is(.rn-exam-page,[data-test="Exam Scheduler Config"],[data-test*="Exam Dashboard"],[data-test*="Exam Details"]) :is(.rounded-xl.border,.rounded-2xl.border),
+.rn-pane__body :is(.rounded-xl.border,.rounded-2xl.border):has([data-test*="Exam"],[data-test*="Schedule"],[data-test*="Practice Button"]) {
+  background:var(--ag-sheen),var(--ag-inset) !important; border-radius:var(--ag-card) !important;
+  border-color:var(--ag-line) !important; box-shadow:var(--ag-ring);
+  backdrop-filter:blur(var(--ag-card-blur));
+}
+.rn-flashcards-page-container .rounded-xl.border > .h-1:first-child {
+  margin-inline:var(--ag-item); border-radius:var(--ag-item);
+}

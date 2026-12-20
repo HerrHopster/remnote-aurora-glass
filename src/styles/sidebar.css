@@ -1,0 +1,12 @@
+#document-sidebar :is(.rn-document-sidebar__top-link,[data-test^="Document Sidebar Item"],[data-test^="Document Sidebar Bottom"]) {
+  border-radius:var(--ag-item) !important;
+}
+#document-sidebar :is(.rn-document-sidebar__top-link,[data-test^="Document Sidebar Item"],[data-test^="Document Sidebar Bottom"]):hover {
+  background-color:var(--ag-tint) !important;
+}
+#document-sidebar :is(.rn-document-sidebar__top-link,[data-test^="Document Sidebar Item"]):is([aria-current="page"],[aria-selected="true"],[data-selected="true"],.rn-clr-background-light-accent) {
+  background:var(--ag-selected) !important; box-shadow:inset 3px 0 var(--ag-a);
+}
+#document-sidebar :is([data-test*="Expand"],[data-test*="Collapse"],button.rounded-full,[role="button"].rounded-full) {
+  background:var(--ag-tint) !important; color:var(--ag-a) !important; border-radius:50% !important;
+}

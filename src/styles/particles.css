@@ -1,0 +1,13 @@
+/* Paint dots on glass, never over text. Tile height equals travel distance. */
+@property --ag-drift { syntax:"<length>"; inherits:false; initial-value:0px; }
+:root,.dark,.light {
+  --ag-stars:radial-gradient(circle at 23% 14%,var(--ag-edge) 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 69%,var(--ag-edge) 0 1.5px,transparent 3px);
+}
+:is(.rn-pane__body,.rn-flashcards-page-container:not(.rn-pane__body *),.rn-queue.queue-beautiful-box,#document-sidebar):not(:has(.rn-queue.queue-beautiful-box)) {
+  background-image:var(--ag-stars),var(--ag-sheen) !important;
+  background-size:327px 440px,523px 440px,100% 100% !important;
+  background-position:0 var(--ag-drift),0 var(--ag-drift),0 0 !important;
+  animation:ag-drift calc(60s * var(--ag-time)) linear infinite;
+}
+@keyframes ag-drift { to { --ag-drift:440px; } }

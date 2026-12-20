@@ -1,5 +1,6 @@
 node_modules
 dist
 *.zip
+standalone/
 src/lib/base-css.generated.ts
 src/lib/fonts.generated.ts

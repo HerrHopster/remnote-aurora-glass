@@ -1,0 +1,38 @@
+/* One frame per window. Do not turn nested layout wrappers into extra panes. */
+#document-sidebar, .rn-document-sidebar, .rn-pane__body, .rn-pane__top-bar,
+.rn-flashcards-page-container:not(.rn-pane__body *), .rn-queue.queue-beautiful-box {
+  background:var(--ag-sheen),var(--ag-glass) !important;
+  border-radius:var(--ag-frame) !important;
+  border:1px solid var(--ag-rim) !important;
+  box-shadow:var(--ag-shadow) !important;
+  box-sizing:border-box;
+  -webkit-backdrop-filter:blur(var(--ag-panel-blur)) saturate(145%);
+  backdrop-filter:blur(var(--ag-panel-blur)) saturate(145%);
+}
+.rn-popup__content, .rn-popup:not(:has(.rn-popup__content)), .rn-doc-menu, .rn-sort-popup,
+.rn-paste-popup, .rn-clr-shadow-menu:not(:has(.rn-popup__content)), .rn-floating-toolbar,
+[data-test="card-table-floating-toolbar"], [role="menu"], [role="listbox"] {
+  background:var(--ag-sheen),var(--ag-floating) !important;
+  border-radius:var(--ag-menu) !important;
+  box-shadow:var(--ag-ring),var(--ag-shadow) !important;
+  -webkit-backdrop-filter:blur(var(--ag-panel-blur)) saturate(140%);
+  backdrop-filter:blur(var(--ag-panel-blur)) saturate(140%);
+}
+#PopupContent, .rn-dialog, .rn-settings, [data-cy="omnibar"], [role="dialog"] {
+  background:var(--ag-sheen),var(--ag-floating) !important;
+  border-radius:var(--ag-frame) !important;
+  box-shadow:var(--ag-ring),var(--ag-shadow) !important;
+  -webkit-backdrop-filter:blur(var(--ag-overlay-blur)) saturate(145%);
+  backdrop-filter:blur(var(--ag-overlay-blur)) saturate(145%);
+}
+#PopupContent :is(.rn-dialog,.rn-settings,[role="dialog"],[data-cy="omnibar"]),
+.rn-popup__content :is(.rn-clr-shadow-menu,[role="menu"],[role="listbox"]),
+.rn-clr-shadow-menu :is([role="menu"],[role="listbox"]),
+.rn-dialog .rn-settings {
+  background:transparent !important; box-shadow:none !important;
+  -webkit-backdrop-filter:none; backdrop-filter:none; border-radius:inherit !important;
+}
+.rn-pane__body:has(.rn-queue.queue-beautiful-box) {
+  background:transparent !important; border-color:transparent !important;
+  box-shadow:none !important; backdrop-filter:none; -webkit-backdrop-filter:none;
+}

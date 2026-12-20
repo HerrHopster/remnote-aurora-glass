@@ -1,0 +1,6 @@
+body, .font-inter, .rn-editor, .rn-document, .rn-queue, .rn-doc-title,
+.rn-sidebar, .rn-button, button, input, select, textarea, [contenteditable="true"] {
+  font-family:"JetBrains Mono",var(--ag-mono) !important;
+  font-variant-ligatures:none;
+}
+:root { --ag-mono:"JetBrains Mono",ui-monospace,Menlo,monospace; }

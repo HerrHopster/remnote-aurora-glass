@@ -1,0 +1,20 @@
+/* Plain text links are not action chips. No rule targeting all gray elements. */
+.rn-flashcards-page-container :is([data-test*="Exam Name"],[data-test*="Subject Name"],
+  [role="button"].truncate,button.truncate,.cursor-pointer.truncate,
+  .rounded-md.cursor-pointer:not(:has(svg,img,button)),.rounded-md.bg-gray-20:not(:has(svg,img,div,button))):not(.rn-button,[data-test*="Practice"],[role="tab"]) {
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+  border-radius:0 !important; backdrop-filter:none; color:var(--ag-text);
+}
+.rn-flashcards-page-container :is([data-test*="Exam Name"],[data-test*="Subject Name"],.cursor-pointer.truncate):hover {
+  color:var(--ag-a) !important; text-decoration:underline; text-underline-offset:3px;
+}
+:is(.rn-flashcards-page-container,.rn-exam-page,[data-test*="Exam Details"])
+:is([data-test$="for today" i],[data-test*="Due Today"],.shadow-light-10.border-gray-15:has(svg),
+[data-test$=" Practice Button"]:not([data-test="Flashcards Home Goal Practice Button"])) {
+  border-radius:var(--ag-control) !important; background:var(--ag-tint) !important;
+  color:var(--ag-text) !important; border:1px solid var(--ag-edge) !important;
+  box-shadow:var(--ag-ring) !important;
+}
+:is(.rn-exam-page,[data-test*="Exam Details"],[data-test*="Exam Dashboard"]) [role="tab"][aria-selected="true"] {
+  border-radius:var(--ag-item) !important; background:var(--ag-selected) !important;
+}

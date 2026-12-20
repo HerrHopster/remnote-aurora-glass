@@ -1,12 +1,13 @@
 {
   "name": "remnote-aurora-glass",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "sources": "node scripts/build-sources.mjs",
-    "build": "npm run sources && shx rm -rf dist AuroraGlassPlugin.zip && cross-env NODE_ENV=production webpack && shx cp README.md dist && cd dist && bestzip ../AuroraGlassPlugin.zip ./*",
-    "dev": "npm run sources && cross-env NODE_ENV=development webpack serve"
+    "build": "npm test && shx rm -rf dist AuroraGlassPlugin.zip AuroraGlassTheme.zip && cross-env NODE_ENV=production webpack && shx cp README.md assets/fonts/OFL.txt dist && cd dist && bestzip ../AuroraGlassPlugin.zip ./* && cd ../standalone && bestzip ../AuroraGlassTheme.zip ./*",
+    "dev": "npm run sources && cross-env NODE_ENV=development webpack serve",
+    "test": "npm run sources && tsc --noEmit && node scripts/test.mjs"
   },
   "dependencies": {
     "@remnote/plugin-sdk": "^0.0.46",
@@ -26,6 +27,7 @@
     "typescript": "^5.6.0",
     "webpack": "^5.95.0",
     "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^5.1.0"
+    "webpack-dev-server": "^5.1.0",
+    "esbuild": "0.28.2"
   }
 }

@@ -1,0 +1,8 @@
+.inline-link-node, .rn-text-inline-link { color:var(--ag-a); text-underline-offset:3px; }
+.inline-code, .rn-code-node :is(.EditorContainer,.ReadOnlyEditorContainer) {
+  font-family:var(--ag-mono); background:var(--ag-tint) !important;
+  border-radius:var(--ag-control); box-shadow:inset 0 0 0 1px var(--ag-line);
+}
+.inline-code { border-radius:.35em; }
+:is(.cloze,.cloze-hint,.non-tested-cloze) { border-bottom:2px solid var(--ag-a); }
+.rn-editor__insert-btn:hover { background-color:var(--ag-tint) !important; }

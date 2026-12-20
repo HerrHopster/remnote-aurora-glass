@@ -1,0 +1,59 @@
+/* The mode class may be on html, body or the app wrapper. */
+:root {
+  --ag-frame:24px; --ag-card:18px; --ag-menu:16px; --ag-control:12px; --ag-item:10px;
+  --ag-gap:14px; --ag-gap-x:16px; --ag-sidebar-gap:14px; --ag-header-h:58px;
+  --ag-panel-blur:28px; --ag-overlay-blur:36px; --ag-card-blur:18px;
+  --ag-button-blur:12px; --ag-queue-blur:32px; --ag-tip-blur:18px;
+  --ag-ease:cubic-bezier(.22,1,.36,1);
+  --ag-hover-time:calc(160ms * var(--ag-time)); --ag-rise:calc(180ms * var(--ag-time));
+  --ag-press:calc(90ms * var(--ag-time)); --ag-reflex:calc(650ms * var(--ag-time));
+  --ag-open:calc(200ms * var(--ag-time)); --ag-close:100ms; --ag-tip-close:70ms;
+  --ag-mono:ui-monospace,Menlo,Consolas,monospace;
+}
+:root, .light {
+  --ag-a:var(--ag-light-a); --ag-b:var(--ag-light-b); --ag-on:#fff;
+  --ag-ground:#e5e9fa; --ag-rgb:249 250 255; --ag-text:#171c36; --ag-muted:#48516c;
+  --ag-rim:#ffffffaf; --ag-shadow-color:#333d781e; --ag-glint:#ffffff42;
+  --ag-red:#bc2738; --ag-orange:#9f5800; --ag-green:#00714b; --ag-cyan:#006d92;
+}
+:root:has(body.dark,body > .dark,#main.dark,#main > .dark), .dark.dark {
+  --ag-a:var(--ag-dark-a); --ag-b:var(--ag-dark-b); --ag-on:#101426;
+  --ag-ground:#101326; --ag-rgb:24 28 54; --ag-text:#f1f3ff; --ag-muted:#bcc4df;
+  --ag-rim:#d9e4ff30; --ag-shadow-color:#02051657; --ag-glint:#dae4ff12;
+  --ag-red:#ff8086; --ag-orange:#ffbb58; --ag-green:#63dfa2; --ag-cyan:#65d8ff;
+}
+:root, .light.light, .dark.dark {
+  --ag-glass:rgb(var(--ag-rgb) / clamp(.18,calc(.54 * var(--ag-k)),.98));
+  --ag-inset:rgb(var(--ag-rgb) / clamp(.12,calc(.40 * var(--ag-k)),.96));
+  --ag-floating:rgb(var(--ag-rgb) / clamp(.67,calc(.82 * var(--ag-k)),1));
+  --ag-sheen:linear-gradient(145deg,var(--ag-glint),transparent 48%);
+  --ag-line:color-mix(in srgb,var(--ag-muted) 22%,transparent);
+  --ag-tint:color-mix(in srgb,var(--ag-a) 10%,transparent);
+  --ag-selected:color-mix(in srgb,var(--ag-a) 18%,transparent);
+  --ag-edge:color-mix(in srgb,var(--ag-a) 35%,transparent);
+  --ag-ring:inset 0 0 0 1px var(--ag-rim),inset 0 1px var(--ag-glint);
+  --ag-shadow:0 10px 34px var(--ag-shadow-color);
+  --ag-gradient:linear-gradient(115deg,var(--ag-a),var(--ag-b));
+  --rn-clr-content-primary:var(--ag-text); --rn-clr-content-secondary:var(--ag-muted);
+  --rn-clr-content-tertiary:var(--ag-muted); --rn-clr-content-accent:var(--ag-a);
+  --rn-clr-background-accent:var(--ag-a); --rn-clr-content-on-color:var(--ag-on);
+  --rn-clr-background-light-accent:var(--ag-tint); --rn-clr-border-opaque:var(--ag-line);
+  --rn-clr-border-accent:var(--ag-a); --rn-clr-border-selected:var(--ag-a);
+  --rn-clr-background--hovered:var(--ag-tint); --rn-clr-background--pressed:var(--ag-selected);
+  --rn-clr-background--focused:var(--ag-selected); --rn-clr-background-primary--hovered:var(--ag-tint);
+  --rn-clr-background-primary:var(--ag-inset); --rn-clr-background-secondary:var(--ag-glass);
+  --rn-clr-background-tertiary:var(--ag-glass); --current-background-color:var(--ag-inset);
+  --rn-clr-background-elevation-5:var(--ag-floating);
+  --rn-clr-background-elevation-10:var(--ag-floating);
+  --rn-clr-background-elevation-15:var(--ag-floating);
+  --rn-clr-background-elevation-20:var(--ag-floating);
+  --rn-clr-background-elevation-30:var(--ag-floating);
+  --rn-clr-background-elevation-40:var(--ag-floating);
+  --rn-clr-background-elevation-50:var(--ag-floating);
+  --rn-clr-background-elevation-60:var(--ag-floating);
+  --rn-clr-background-elevation-70:var(--ag-floating);
+  --rn-clr-background-elevation-80:var(--ag-floating);
+  --rn-clr-background-elevation-90:var(--ag-floating);
+  --rn-clr-background-elevation-100:var(--ag-floating);
+}
+@media (max-width:780px) { :root { --ag-gap:7px; --ag-gap-x:7px; --ag-sidebar-gap:7px; } }

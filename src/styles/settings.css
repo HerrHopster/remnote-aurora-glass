@@ -1,0 +1,15 @@
+#Popup:has(#PopupContent),.rn-dialog-overlay {
+  background:color-mix(in srgb,var(--ag-ground) 38%,transparent) !important;
+  backdrop-filter:blur(8px);
+}
+#PopupContent { overflow-x:hidden; }
+#PopupContent > div:first-child { border-radius:inherit; }
+:is(#PopupContent,.rn-settings) :is(.rn-clr-background-primary,.rn-clr-background-secondary,.dark\:rn-clr-background-primary,.dark\:rn-clr-background-secondary):not(button,input,[role="button"],[aria-selected="true"],[data-state="active"]) {
+  background-color:transparent !important;
+}
+:is(#PopupContent,.rn-settings) :is(.border-gray-10,.border-gray-20,.rn-clr-border-opaque) { border-color:var(--ag-line) !important; }
+:is(.rn-settings,#PopupContent) :is(input[type="search"],input[type="text"],textarea):not([data-test="omnibar-input"]) {
+  background:var(--ag-inset); border-radius:var(--ag-control); color:var(--ag-text);
+}
+.rn-settings :is([role="tab"],[role="treeitem"]) { border-radius:var(--ag-item) !important; }
+.rn-settings :is([role="tab"],[role="treeitem"])[aria-selected="true"] { background:var(--ag-selected) !important; }

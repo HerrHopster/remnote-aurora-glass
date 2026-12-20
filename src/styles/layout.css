@@ -1,0 +1,118 @@
+body,
+#main,
+#content,
+.rn-content-and-right-sidebar,
+.rn-multiple-window-pane,
+.mosaic-root,
+.mosaic-tile,
+.mosaic-window,
+.mosaic-window-body,
+.content__page {
+  background: transparent !important;
+}
+
+
+/* ==========================================================================
+   02  SCHWEBENDE GLAS-KARTEN
+   ========================================================================== */
+.rn-content-and-right-sidebar,
+.rn-multiple-window-pane,
+.mosaic-root,
+.mosaic-tile,
+.mosaic-window,
+.mosaic-window-body,
+.content__page,
+#content > .flex.flex-col.w-full.h-full {
+  overflow: visible !important;
+}
+
+#content {
+  box-sizing: border-box !important;
+  padding: var(--ag-gap) var(--ag-gap-x) !important;
+  gap: var(--ag-sidebar-gap) !important;
+}
+
+#content > .h-full.flex-shrink-0.hide-in-print { display: none !important; }
+#content > .flex.flex-col.w-full.h-full { min-width: 0 !important; }
+
+.rn-sidebar,
+.mosaic-tile { border-color: transparent !important; }
+
+/* Sidebar-Container */
+.document-sidebar__container {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-sizing: border-box !important;
+}
+.document-sidebar__container.document-sidebar--pinned {
+  position: relative !important;
+  top: auto !important; bottom: auto !important; left: auto !important; right: auto !important;
+  height: 100% !important;
+  flex-shrink: 0 !important;
+}
+.document-sidebar__container:not(.document-sidebar--pinned) {
+  top: var(--ag-gap) !important;
+  bottom: var(--ag-gap) !important;
+  height: calc(100% - (var(--ag-gap) * 2)) !important;
+}
+.document-sidebar__container.left-0:not(.document-sidebar--pinned)  { left: var(--ag-gap-x) !important; right: auto !important; }
+.document-sidebar__container.right-0:not(.document-sidebar--pinned) { right: var(--ag-gap-x) !important; left: auto !important; }
+
+.document-sidebar__container .border-right-solid { border-right: none !important; }
+.document-sidebar__container .border-left-solid  { border-left: none !important; }
+.document-sidebar__container [class*="h-[100vh]"] { height: 100% !important; }
+
+#document-sidebar,
+.rn-document-sidebar {
+  height: 100% !important;
+  padding: 10px !important;
+  overflow: hidden !important;
+}
+/* Pane: Header + Body untereinander */
+.rn-pane {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--ag-gap) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  overflow: visible !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+.rn-pane > div:has(.rn-pane__top-bar):not(:has(.rn-pane__body)),
+.rn-pane > div > div:has(> .rn-pane__top-bar) {
+  height: var(--ag-header-h) !important;
+  min-height: var(--ag-header-h) !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.rn-pane > div:has(.rn-pane__body):not(:has(.rn-pane__top-bar)) {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+.rn-pane__top-bar {
+  height: var(--ag-header-h) !important;
+  min-height: var(--ag-header-h) !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  padding: 8px 14px !important;
+  align-items: center !important;
+}
+
+.rn-pane__body {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+}
+.rn-pane__body .rn-document,
+.rn-pane__body .rn-document-wrapper,
+.rn-pane__body .rn-editor-container { background: transparent !important; }
+.rn-pane__body .rn-document { padding-top: 22px !important; }

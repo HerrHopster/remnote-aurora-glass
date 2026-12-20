@@ -1,0 +1,34 @@
+/* Entire module is omitted for Off and gated on the system motion preference. */
+body::before { animation:ag-sky calc(72s * var(--ag-time)) ease-in-out infinite alternate; }
+body::after { animation:ag-sky calc(75s * var(--ag-time)) ease-in-out infinite alternate-reverse; }
+@keyframes ag-sky {
+  from { transform:translate3d(-4%,2%,0) rotate(-4deg); }
+  to { transform:translate3d(5%,-3%,0) rotate(6deg); }
+}
+:is(.rn-button,.rn-queue__answer-btn,.rn-document-sidebar__top-link,.rn-floating-toolbar button,
+.rn-pane__top-bar button,[data-test="Flashcards Home Goal Practice Button"],[data-test="Show Answer Button"],
+[data-test="card-table-toolbar-practice-button"],[data-test="Next Learn PDF Start Button"],[data-test^="Document Sidebar Item"],
+[data-test^="flashcards-home-tab-"],.basic-menu-option,[data-cmdopt-selected]) {
+  /* The primary gradient switches instantly, so its foreground must switch with it. */
+  transition:background-color var(--ag-hover-time), border-color var(--ag-hover-time),
+    box-shadow var(--ag-rise), translate var(--ag-rise) var(--ag-ease), scale var(--ag-rise) var(--ag-ease),
+    background-position var(--ag-reflex) var(--ag-ease) !important;
+}
+@media (hover:hover) {
+  :is(.rn-button,.rn-queue__answer-btn,.rn-floating-toolbar button,.rn-pane__top-bar button,
+  [data-test="Flashcards Home Goal Practice Button"],[data-test="Show Answer Button"]):hover:not(:disabled,[aria-disabled="true"],[role="tab"]) {
+    translate:0 var(--ag-lift);
+  }
+  :is(.rn-button--Primary,.rn-button--primary,[data-test="Flashcards Home Goal Practice Button"],
+  [data-test="card-table-toolbar-practice-button"],[data-test="Next Learn PDF Start Button"],[data-test="Show Answer Button"]):hover:not(:disabled,[aria-disabled="true"]) {
+    background-position:-30% 0,0 0 !important;
+  }
+}
+:is(.rn-button,.rn-queue__answer-btn,.rn-floating-toolbar button,.rn-pane__top-bar button,
+[data-test="Flashcards Home Goal Practice Button"],[data-test="Show Answer Button"]):active:not(:disabled,[aria-disabled="true"]) {
+  scale:.975; transition-duration:var(--ag-press) !important;
+}
+.rn-popup__content,[data-cy="omnibar"],.rn-doc-menu { animation:ag-open var(--ag-open) var(--ag-ease) backwards; }
+@keyframes ag-open { from { opacity:0; translate:0 -3px; } to { opacity:1; translate:0 0; } }
+:is(.rn-popup__content,.rn-doc-menu)[data-state="closed"] { animation:none; transition:opacity var(--ag-close); opacity:0; }
+.rn-tooltip.rn-tooltip { transition-duration:var(--ag-tip-close) !important; transition-delay:0s !important; }

@@ -1,0 +1,6 @@
+/* Default: preserve RemNote's font choices. */
+body, .rn-clr-content-primary { color:var(--ag-text); }
+:is(.rn-clr-content-secondary,.rn-clr-content-tertiary) { color:var(--ag-muted); }
+::selection { background:var(--ag-edge); }
+:is(input,textarea,[contenteditable="true"]) { caret-color:var(--ag-a); }
+input[type="checkbox"] { accent-color:var(--ag-a); }

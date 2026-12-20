@@ -1,0 +1,12 @@
+:is(button,a[href],[role="button"],[role="tab"],[role="option"],[role="menuitem"],input,textarea,select):focus-visible {
+  outline:2px solid var(--ag-a) !important; outline-offset:2px;
+}
+[data-cy="omnibar"] :is([role="option"],[data-cmdopt-selected]):focus-visible { outline-offset:-2px; }
+:is(.rn-pane__body,.rn-flashcards-page-container,.rn-popup,.rn-settings,#PopupContent,#document-sidebar,[data-cy="omnibar"]),
+:is(#PopupContent,.rn-settings,.rn-popup,#document-sidebar,[data-cy="omnibar"]) * {
+  scrollbar-width:thin !important; scrollbar-color:var(--ag-edge) transparent !important;
+}
+@media (forced-colors:active) {
+  body::before,body::after { display:none; }
+  :focus-visible { outline:2px solid Highlight !important; }
+}

@@ -17,7 +17,7 @@ const config = {
   }, {}),
   output: { path: path.resolve(__dirname, 'dist'), filename: '[name].js', publicPath: '' },
   resolve: { extensions: ['.js', '.jsx', '.ts', '.tsx'] },
-  module: { rules: [{ test: /\.(ts|tsx|jsx|js)?$/, loader: 'esbuild-loader', options: { loader: 'tsx', target: 'es2020', minify: false } }] },
+  module: { rules: [{test: /\.css$/, type: "asset/source"}, { test: /\.(ts|tsx|jsx|js)?$/, loader: 'esbuild-loader', options: { loader: 'tsx', target: 'es2020', minify: false } }] },
   plugins: [
     new HtmlWebpackPlugin({
       templateContent: `<body></body><script type="text/javascript">

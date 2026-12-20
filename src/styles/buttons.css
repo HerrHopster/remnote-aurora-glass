@@ -1,0 +1,33 @@
+/* Variant defaults have zero specificity. Named actions take priority. */
+:where(.rn-button, .rn-pane__top-bar button, .rn-floating-toolbar button):not(.rounded-full) {
+  border-radius:var(--ag-control) !important;
+}
+:where(.rn-button--Secondary,.rn-button--secondary,.rn-button--Outline,.rn-button--outline) {
+  background:var(--ag-inset) !important; color:var(--ag-text) !important;
+  border-color:var(--ag-edge) !important; box-shadow:var(--ag-ring);
+  backdrop-filter:blur(var(--ag-button-blur));
+}
+:where(.rn-button--Secondary,.rn-button--secondary,.rn-button--Outline,.rn-button--outline):where(:hover),
+:where(.rn-pane__top-bar,.rn-floating-toolbar) :where(button,[role="button"]):where(:hover) {
+  background:var(--ag-selected) !important;
+}
+:is(.rn-button--Primary, .rn-button--primary, [data-test="Flashcards Home Goal Practice Button"],
+[data-test="card-table-toolbar-practice-button"], [data-test="Next Learn PDF Start Button"],
+[data-test="Show Answer Button"]) {
+  border-radius:var(--ag-control) !important;
+  color:var(--ag-on) !important;
+  background:linear-gradient(105deg,transparent 41%,#ffffff10 50%,transparent 59%) 130% 0 / 260% 100% no-repeat,
+             var(--ag-gradient) !important;
+  border:0 !important; box-shadow:inset 0 1px #ffffff40,0 5px 16px -7px var(--ag-edge) !important;
+  overflow:hidden;
+}
+:is(.rn-button--Primary, .rn-button--primary, [data-test="Flashcards Home Goal Practice Button"],
+[data-test="card-table-toolbar-practice-button"], [data-test="Next Learn PDF Start Button"],
+[data-test="Show Answer Button"]) > :is(div,span) {
+  background:transparent !important; color:inherit !important; border-radius:inherit;
+}
+:is(.rn-button--Primary, .rn-button--primary, [data-test="Flashcards Home Goal Practice Button"],
+[data-test="card-table-toolbar-practice-button"], [data-test="Next Learn PDF Start Button"],
+[data-test="Show Answer Button"]):hover:not(:disabled,[aria-disabled="true"]) {
+  box-shadow:inset 0 1px #ffffff50,0 8px 22px -6px var(--ag-edge) !important;
+}

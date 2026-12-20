@@ -1,0 +1,13 @@
+html { background:var(--ag-ground) !important; }
+body::before, body::after {
+  content:""; position:fixed; inset:-18%; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(ellipse 42% 55% at 22% 20%,var(--ag-a),transparent 80%),
+    radial-gradient(ellipse 48% 45% at 80% 78%,var(--ag-b),transparent 78%);
+  opacity:.3;
+}
+body::after {
+  z-index:-1; opacity:.22;
+  background:radial-gradient(ellipse 42% 48% at 74% 24%,#25bdec,transparent 78%),
+    radial-gradient(ellipse 46% 43% at 24% 78%,#bf81ff,transparent 74%);
+}

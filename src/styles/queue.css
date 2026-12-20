@@ -1,0 +1,40 @@
+.rn-queue-container, .queue-container, [data-test="Beautiful Queue Page"],
+.queue-beautiful-scroll-surface, .rn-queue.queue-beautiful-box > .rn-clr-background-primary {
+  background:transparent !important;
+}
+.rn-queue.queue-beautiful-box {
+  backdrop-filter:blur(var(--ag-queue-blur)) saturate(145%);
+  -webkit-backdrop-filter:blur(var(--ag-queue-blur)) saturate(145%);
+  overflow:hidden;
+}
+.beautiful-queue-bottom-fade-mask__gradient { background:linear-gradient(transparent,var(--ag-floating)) !important; }
+.beautiful-queue-bottom-fade-mask__solid { background:var(--ag-floating) !important; }
+.beautiful-flashcard-insights-panel { background:var(--ag-floating) !important; border-radius:var(--ag-card) var(--ag-card) 0 0; }
+:is(.queue__close-button,.queue__sidebar-button,.queue__badge,.rn-queue__card-counter) {
+  border-radius:var(--ag-control) !important; background:var(--ag-inset) !important;
+}
+/* Only fall back to order when RemNote omits semantic markers. Count from the end. */
+:where(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) > :where(:nth-last-child(1)) { --ag-rate:var(--ag-cyan); }
+:where(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) > :where(:nth-last-child(2)) { --ag-rate:var(--ag-green); }
+:where(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) > :where(:nth-last-child(3)) { --ag-rate:var(--ag-orange); }
+:where(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) > :where(:nth-last-child(4)) { --ag-rate:var(--ag-red); }
+:where(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) > :where(:nth-last-child(5)) { --ag-rate:var(--ag-muted); }
+:is(.rn-queue__answer-btn--forgotten,[data-test="accuracy-button-0"]) { --ag-rate:var(--ag-red); }
+:is(.rn-queue__answer-btn--hard,.rn-queue__answer-btn--partial,.rn-queue__answer-btn--partially-recalled,[data-test="accuracy-button-0.5"]) { --ag-rate:var(--ag-orange); }
+:is(.rn-queue__answer-btn--good,.rn-queue__answer-btn--recalled,.rn-queue__answer-btn--with-effort,[data-test="accuracy-button-1"]) { --ag-rate:var(--ag-green); }
+:is(.rn-queue__answer-btn--easy,.rn-queue__answer-btn--immediately,[data-test="accuracy-button-1.5"]) { --ag-rate:var(--ag-cyan); }
+:is(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) :is(.rn-queue__answer-btn--disable,[data-test*="disable" i]) { --ag-rate:var(--ag-muted); }
+:is(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) :is(.rn-queue__answer-btn,button,[role="button"]) {
+  --ag-tone:var(--ag-rate,var(--ag-muted));
+  border-radius:var(--ag-control) !important; color:var(--ag-text) !important;
+  background-image:none !important;
+  background-color:color-mix(in srgb,var(--ag-tone) 9%,var(--ag-floating)) !important;
+  border:1px solid color-mix(in srgb,var(--ag-tone) 30%,transparent) !important;
+  box-shadow:var(--ag-ring) !important; backdrop-filter:blur(var(--ag-button-blur));
+}
+:is(.beautiful-queue-accuracy-buttons,.rn-queue__answer-btns) :is(.rn-queue__answer-btn,button,[role="button"]):is(:hover,:focus-visible) {
+  background-color:color-mix(in srgb,var(--ag-tone) 23%,var(--ag-floating)) !important;
+  border-color:var(--ag-tone) !important;
+  box-shadow:var(--ag-ring),0 8px 22px -9px var(--ag-tone) !important;
+}
+[data-test^="multiple-choice-option-choice-"] { border-radius:var(--ag-control) !important; }
