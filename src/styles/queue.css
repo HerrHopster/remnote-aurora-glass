@@ -1,3 +1,13 @@
+/* Reveal Answer: no reflective rim, including during hover. Keep keyboard focus. */
+[data-test="Show Answer Button"] {
+  --ag-button-light:0 0 transparent;
+}
+[data-test="Beautiful Queue Page"] [data-test="Show Answer Button"] {
+  border:0 !important;
+  background:var(--ag-gradient) !important;
+  animation:none !important;
+}
+[data-test="Show Answer Button"]:not(:focus-visible) { outline:none !important; }
 .rn-queue-container, .queue-container, [data-test="Beautiful Queue Page"],
 .queue-beautiful-scroll-surface, .rn-queue.queue-beautiful-box > .rn-clr-background-primary {
   background:transparent !important;
